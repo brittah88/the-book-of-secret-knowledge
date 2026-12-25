@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiftSim Pro: one-page spec flyer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@400;500;600;700&family=Saira+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --orange:#ff6a00; --yellow:#ffd400; --blue:#0057b8; --red:#e3181d; --ink:#0b0b0d; --display:"Bangers","Impact",sans-serif; --cond:"Saira Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; }
+  * { box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  @page { size: letter; margin: 0; }
+  body { margin:0; background:#2a2a2e; font-family:var(--body); color:var(--ink); }
+  .tools { display:flex; gap:12px; justify-content:center; align-items:center; flex-wrap:wrap; padding:14px; background:var(--ink); color:#fff; font-weight:600; position:sticky; top:0; z-index:5; border-bottom:5px solid var(--yellow); }
+  .tools button, .tools a { font-family:var(--display); letter-spacing:.06em; font-size:1.35rem; text-transform:uppercase; padding:8px 20px 6px; border:3px solid #fff; background:var(--orange); color:var(--ink); cursor:pointer; text-decoration:none; line-height:1.1; }
+  .tools a { background:#fff; }
+  .tools p { margin:0; font-size:.9rem; max-width:34em; }
+  .sheet { width:8.5in; height:11in; margin:22px auto; background:#fff; position:relative; overflow:hidden; display:flex; flex-direction:column; }
+  .sheet::before { content:""; position:absolute; inset:0; background:radial-gradient(rgba(0,0,0,.07) 1.2px,transparent 1.5px) 0 0/8px 8px; pointer-events:none; }
+  .top { position:relative; background:var(--orange); border-bottom:.07in solid var(--ink); padding:.26in .4in .1in; display:grid; grid-template-columns:1fr 2.1in; gap:.2in; align-items:end; height:2.05in; background-image:repeating-conic-gradient(from 0deg at 80% 70%,#ff7e22 0 5deg,#ff6a00 5deg 10deg); }
+  .top .kick { font:700 8pt var(--mono); letter-spacing:.1em; text-transform:uppercase; background:var(--ink); color:var(--yellow); display:inline-block; padding:3px 8px; transform:rotate(-1.5deg); }
+  h1 { margin:.07in 0 0; font:400 44pt/.95 var(--display); letter-spacing:.03em; text-transform:uppercase; color:#fff; -webkit-text-stroke:2.4pt var(--ink); paint-order:stroke fill; text-shadow:3.5pt 3.5pt 0 var(--ink); }
+  h1 em { font-style:normal; color:var(--yellow); }
+  .sub { margin:.08in 0 .08in; font:600 10.5pt/1.3 var(--body); background:#fff; border:2.5pt solid var(--ink); padding:.05in .1in; box-shadow:3pt 3pt 0 var(--ink); max-width:4.9in; }
+  .truck { height:1.8in; width:auto; display:block; margin-bottom:-.02in; justify-self:end; }
+  .stripe { height:.17in; background:repeating-linear-gradient(-45deg,var(--ink) 0 .13in,var(--yellow) .13in .26in); border-bottom:.04in solid var(--ink); position:relative; }
+  .body { position:relative; padding:.15in .4in .08in; display:grid; grid-template-columns:1.07fr 1fr; gap:.2in; flex:1; min-height:0; }
+  h2 { margin:0 0 .06in; font:800 15pt/1 var(--cond); letter-spacing:.04em; text-transform:uppercase; background:var(--ink); color:var(--yellow); padding:.045in .09in .02in; display:inline-block; }
+  .col { display:grid; gap:.14in; align-content:start; }
+  .crate { position:relative; border:3pt solid var(--ink); background:#d19a52; padding:.12in .13in .12in; box-shadow:3.5pt 3.5pt 0 var(--ink); }
+  .crate .in { background:#fff; border:2.5pt solid var(--ink); padding:.09in .12in; }
+  .price { display:flex; align-items:baseline; gap:.1in; margin:0; }
+  .price b { font:400 42pt/1 var(--display); letter-spacing:.02em; }
+  .price span { font:700 9pt var(--mono); text-transform:uppercase; line-height:1.3; }
+  .ptable { width:100%; border-collapse:collapse; margin-top:.05in; font-size:9.5pt; }
+  .ptable td, .ptable th { padding:2.5pt 6pt; border-bottom:1pt solid #000; text-align:left; }
+  .ptable th { background:var(--yellow); font:800 8.5pt var(--cond); letter-spacing:.07em; text-transform:uppercase; border-bottom:2pt solid #000; }
+  .ptable td:last-child, .ptable th:last-child { text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+  .note { font-size:8pt; margin:.05in 0 0; line-height:1.35; }
+  ul { margin:0; padding:0; list-style:none; display:grid; gap:2.5pt; font-size:9.5pt; line-height:1.3; }
+  li { padding-left:.17in; position:relative; font-weight:500; }
+  li::before { content:"✓"; position:absolute; left:0; font-weight:800; color:var(--blue); }
+  .stats { display:grid; grid-template-columns:repeat(5,1fr); gap:.06in; }
+  .carton { position:relative; background:#d8a85f; border:2.2pt solid var(--ink); padding:.045in .02in .04in; text-align:center; }
+  .carton::before { content:""; position:absolute; left:50%; top:0; bottom:0; width:.1in; transform:translateX(-50%); background:rgba(255,255,255,.5); border-inline:1pt solid rgba(0,0,0,.25); }
+  .carton b { position:relative; display:block; font:400 20pt/1 var(--display); background:var(--yellow); border:1.8pt solid var(--ink); margin-inline:.04in; padding-top:2pt; }
+  .carton span { position:relative; display:block; margin:.035in .02in 0; font:800 6.4pt/1.05 var(--cond); letter-spacing:.04em; text-transform:uppercase; background:#fff; border:1.4pt solid var(--ink); padding:1pt 1pt; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:.1in; }
+  .box { border:2.5pt solid var(--ink); padding:.07in .1in; font-size:8.8pt; line-height:1.3; }
+  .box h3 { margin:0 0 .03in; font:800 10.5pt var(--cond); letter-spacing:.05em; text-transform:uppercase; }
+  .box.b { background:var(--blue); color:#fff; } .box.y { background:var(--yellow); }
+  .box ul { font-size:8.8pt; } .box.b li::before { color:var(--yellow); }
+  .docs { font-size:9.2pt; }
+  .docs li::before { content:"▪"; color:var(--red); }
+  .cite { font:700 7pt var(--mono); letter-spacing:.03em; margin-top:.03in; }
+  .foot { position:relative; background:var(--ink); color:#fff; padding:.12in .4in; display:grid; grid-template-columns:1fr auto; gap:.2in; align-items:center; border-top:.05in solid var(--yellow); }
+  .foot b { font:400 17pt var(--display); letter-spacing:.05em; color:var(--yellow); display:block; line-height:1.1; }
+  .foot .c { font:600 10pt/1.3 var(--body); }
+  .fine { font-size:6.4pt; line-height:1.35; color:#cfd2d6; grid-column:1/-1; border-top:1pt solid #555; padding-top:.05in; }
+  .badge { position:absolute; left:3.3in; top:2.15in; z-index:4; width:1.15in; height:1.15in; display:grid; place-items:center; text-align:center; font:400 14pt/.95 var(--display); letter-spacing:.04em; text-transform:uppercase; padding:.2in; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,2 60,20 80,8 77,31 98,36 83,50 98,64 77,69 80,92 60,80 50,98 40,80 20,92 23,69 2,64 17,50 2,36 23,31 20,8 40,20' fill='%23e3181d' stroke='%230b0b0d' stroke-width='3.5' stroke-linejoin='round'/></svg>") center/100% 100% no-repeat; color:#fff; transform:rotate(9deg); }
+  @media print {
+    body { background:#fff; } .tools { display:none; } .sheet { margin:0; box-shadow:none; }
+  }
+  @media (max-width:8.6in) { .sheet { transform-origin:top left; zoom:.45; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="cwclip"><path d="M10 132 Q10 112 30 112 H84 V206 H10 Z"/></clipPath>
+  </defs>
+  <!-- Sit-down counterbalance, facing right. Front edge at x=214; mast is drawn in CSS. -->
+  <symbol id="cb" viewBox="0 0 214 240">
+    <ellipse cx="108" cy="234" rx="104" ry="5" fill="#000" opacity=".28"/>
+    <path d="M10 132 Q10 112 30 112 H84 V206 H10 Z" fill="#14141a"/>
+    <g clip-path="url(#cwclip)"><path d="M-10 214 L60 112 M12 214 L82 112 M34 214 L104 112 M56 214 L126 112" stroke="#ffd400" stroke-width="12"/></g>
+    <path d="M10 132 Q10 112 30 112 H84 V206 H10 Z" fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M80 140 H198 L206 206 H80 Z" fill="#ff6a00" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M92 150 H190" stroke="#ffb066" stroke-width="5" stroke-linecap="round"/>
+    <path d="M150 160 H196 V184 H150 Z" fill="#ffd400" stroke="#000" stroke-width="4"/>
+    <path d="M88 140 V90 Q88 84 94 84 H102 Q108 84 108 90 V124 H136 Q144 124 144 132 V140 Z" fill="#23232b" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M178 140 L168 100" stroke="#000" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="166" cy="96" rx="15" ry="5" transform="rotate(-22 166 96)" fill="#333" stroke="#000" stroke-width="4"/>
+    <rect x="104" y="82" width="30" height="46" rx="9" fill="#0057b8" stroke="#000" stroke-width="5"/>
+    <path d="M113 86 V124 M125 86 V124" stroke="#ffd400" stroke-width="5"/>
+    <path d="M128 98 L161 97" stroke="#000" stroke-width="14" stroke-linecap="round"/>
+    <path d="M128 98 L161 97" stroke="#0057b8" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="119" cy="66" r="15" fill="#f1c7a0" stroke="#000" stroke-width="5"/>
+    <path d="M102 64 Q104 42 120 42 Q137 42 137 64 Z" fill="#ffd400" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M98 64 H146" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+    <path d="M92 84 V30" stroke="#000" stroke-width="10" stroke-linecap="round"/><path d="M92 84 V30" stroke="#ffd400" stroke-width="4" stroke-linecap="round"/>
+    <path d="M200 140 V30" stroke="#000" stroke-width="10" stroke-linecap="round"/><path d="M200 140 V30" stroke="#ffd400" stroke-width="4" stroke-linecap="round"/>
+    <rect x="84" y="20" width="124" height="15" rx="4" fill="#ffd400" stroke="#000" stroke-width="5"/>
+    <path d="M98 22 V33 M112 22 V33 M126 22 V33 M140 22 V33 M154 22 V33 M168 22 V33 M182 22 V33" stroke="#000" stroke-width="3"/>
+    <g><circle cx="52" cy="206" r="26" fill="#121214" stroke="#000" stroke-width="5"/><circle cx="52" cy="206" r="11" fill="#9aa0a6" stroke="#000" stroke-width="4"/><circle cx="52" cy="206" r="4" fill="#ffd400"/></g>
+    <g><circle cx="162" cy="200" r="32" fill="#121214" stroke="#000" stroke-width="5"/><circle cx="162" cy="200" r="14" fill="#9aa0a6" stroke="#000" stroke-width="4"/><circle cx="162" cy="200" r="5" fill="#ffd400"/><path d="M162 168 V232 M130 200 H194" stroke="#000" stroke-width="3" opacity=".5"/></g>
+  </symbol>
+  <!-- Order picker with raised operator platform, facing right. Front edge at x=180. -->
+  <symbol id="op" viewBox="0 0 180 330">
+    <ellipse cx="92" cy="324" rx="88" ry="5" fill="#000" opacity=".28"/>
+    <path d="M8 268 H168 V312 H8 Z" fill="#ff6a00" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M18 278 H158" stroke="#ffb066" stroke-width="5" stroke-linecap="round"/>
+    <rect x="8" y="296" width="160" height="16" fill="#14141a" stroke="#000" stroke-width="4"/>
+    <path d="M30 296 V312 M50 296 V312 M70 296 V312 M90 296 V312 M110 296 V312 M130 296 V312 M150 296 V312" stroke="#ffd400" stroke-width="5"/>
+    <path d="M150 268 V222" stroke="#000" stroke-width="10"/><path d="M150 268 V222" stroke="#9aa0a6" stroke-width="4"/>
+    <rect x="62" y="236" width="116" height="16" rx="2" fill="#ffd400" stroke="#000" stroke-width="5"/>
+    <path d="M70 244 H170" stroke="#000" stroke-width="4" stroke-dasharray="10 8"/>
+    <path d="M70 236 V198 M70 236 V198" stroke="#000" stroke-width="9" stroke-linecap="round"/><path d="M70 236 V198" stroke="#ffd400" stroke-width="3" stroke-linecap="round"/>
+    <rect x="66" y="196" width="34" height="9" rx="3" fill="#ffd400" stroke="#000" stroke-width="4"/>
+    <rect x="102" y="156" width="26" height="42" rx="7" fill="#e3181d" stroke="#000" stroke-width="5"/>
+    <rect x="102" y="196" width="11" height="42" fill="#23232b" stroke="#000" stroke-width="5"/><rect x="117" y="196" width="11" height="42" fill="#23232b" stroke="#000" stroke-width="5"/>
+    <path d="M106 160 V192 M122 160 V192" stroke="#ffd400" stroke-width="4"/>
+    <path d="M126 170 L168 192" stroke="#000" stroke-width="13" stroke-linecap="round"/><path d="M126 170 L168 192" stroke="#e3181d" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="115" cy="140" r="14" fill="#f1c7a0" stroke="#000" stroke-width="5"/>
+    <path d="M99 138 Q101 118 116 118 Q131 118 131 138 Z" fill="#ffd400" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M95 138 H138" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+    <path d="M70 196 H176" stroke="#000" stroke-width="9" stroke-linecap="round"/><path d="M70 196 H176" stroke="#e3181d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M176 196 V236" stroke="#000" stroke-width="9" stroke-linecap="round"/><path d="M176 196 V236" stroke="#ffd400" stroke-width="3"/>
+    <g><circle cx="46" cy="308" r="16" fill="#121214" stroke="#000" stroke-width="5"/><circle cx="46" cy="308" r="6" fill="#9aa0a6" stroke="#000" stroke-width="3"/></g>
+    <g><circle cx="136" cy="308" r="16" fill="#121214" stroke="#000" stroke-width="5"/><circle cx="136" cy="308" r="6" fill="#9aa0a6" stroke="#000" stroke-width="3"/></g>
+  </symbol>
+</svg>
+
+<div class="tools">
+  <button type="button" id="printBtn">Print this flyer</button>
+  <a href="index.html">Back to the site</a>
+  <p id="printNote">Prints as one US Letter page. In the print window choose "Save as PDF" to keep a copy. Turn on "Background graphics" if the colors look washed out.</p>
+</div>
+
+<main class="sheet" id="sheet">
+  <header class="top">
+    <div>
+      <span class="kick">Powered industrial truck operator trainer</span>
+      <h1>Lift<em>Sim</em> Pro</h1>
+      <p class="sub">Formal instruction, pre-use inspection, a 3D simulator and a scored evaluation, in one file that runs offline. Built around OSHA 29 CFR 1910.178.</p>
+    </div>
+    <svg class="truck" viewBox="0 0 214 240" aria-hidden="true"><use href="#cb"/></svg>
+  </header>
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="badge">10 seats<br>1 year</div>
+
+  <div class="body">
+    <div class="col">
+      <section>
+        <h2>Price</h2>
+        <div class="crate"><div class="in">
+          <p class="price"><b>$990</b><span>per pack of 10 trainees<br>or devices, per year</span></p>
+          <table class="ptable" aria-label="Pack pricing">
+            <thead><tr><th>Packs</th><th>Seats</th><th>Per year</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>10</td><td>$990</td></tr>
+              <tr><td>5</td><td>50</td><td>$4,950</td></tr>
+              <tr><td>10</td><td>100</td><td>$9,900</td></tr>
+            </tbody>
+          </table>
+          <p class="note">The license lasts one year from purchase. A new key renews it. Need more than 100 seats, or a pilot first? Ask. Prices are in US dollars, and sales tax may apply.</p>
+        </div></div>
+      </section>
+
+      <section>
+        <h2>On the pallet</h2>
+        <div class="stats">
+          <div class="carton"><b>12</b><span>Lessons</span></div>
+          <div class="carton"><b>20</b><span>Test questions</span></div>
+          <div class="carton"><b>6</b><span>Skill courses</span></div>
+          <div class="carton"><b>4</b><span>Truck types</span></div>
+          <div class="carton"><b>80</b><span>Pass mark</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>What's in the box</h2>
+        <ul>
+          <li>The LiftSim Pro program, a single file that works offline</li>
+          <li>7-step training path: classroom, test, inspection, controls, skill courses, evaluation, record</li>
+          <li>3D pre-use inspection with 16 checkpoints on the counterbalance. Four truck types in all.</li>
+                    <li>Final evaluation: 15 inspection + 85 course, pass at 80, automatic-fail errors</li>
+          <li>Training record you can copy as text or for a spreadsheet</li>
+          <li>Your signed license key, tied to the license holder's name</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2>Docs you receive</h2>
+        <ul class="docs">
+          <li>License Agreement, shown at activation and included as LICENSE.txt</li>
+          <li>README setup guide: open the file, enter the license holder name and key</li>
+          <li>License card with your holder name, seats and expiry date</li>
+          <li>Operator training record for each trainee</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Requirements</h2>
+        <ul>
+          <li>Windows 10 or later, macOS 12 or later, ChromeOS or a recent tablet</li>
+          <li>Chrome, Edge, Safari or Firefox with WebGL</li>
+          <li>No internet connection, no install and no server</li>
+          <li>Records stay in the trainee's browser. We never receive them.</li>
+        </ul>
+      </section>
+
+      <section class="two">
+        <div class="box y">
+          <h3>LiftSim Pro provides</h3>
+          <ul>
+            <li>Formal instruction</li>
+            <li>Inspection practice</li>
+            <li>Simulated practice</li>
+            <li>Scored evaluation</li>
+          </ul>
+        </div>
+        <div class="box b">
+          <h3>Employer still does</h3>
+          <ul>
+            <li>Hands-on training</li>
+            <li>Workplace evaluation</li>
+            <li>Operator certification</li>
+            <li>Refresher evaluations</li>
+          </ul>
+        </div>
+      </section>
+      <p class="cite" style="margin-top:-.06in">29 CFR 1910.178(l)(2), (l)(4), (l)(6)</p>
+
+      <section>
+        <h2>Who uses it</h2>
+        <ul>
+          <li>Safety managers onboarding operators and running refreshers</li>
+          <li>Staffing and placement agencies preparing candidates</li>
+          <li>Convention contractors for move-in and tear-out crews</li>
+          <li>Workforce boards, colleges and training programs</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="c"><b>Request a demo or a pilot</b><span id="contactLine">Brittany Halfpenny · Boulder City, Nevada</span></div>
+    <div class="c" style="text-align:right">Author and owner<br>Forklift certified · Worked for the Teamsters</div>
+    <p class="fine">LiftSim Pro does not by itself certify any operator. LiftSim Pro is not approved or endorsed by OSHA or any truck manufacturer. The employer provides hands-on training, evaluates each operator at the workplace and certifies the operator under 29 CFR 1910.178(l). Pricing is a list price and may change. The License Agreement controls. © 2026 Brittany Halfpenny. All rights reserved. LiftSim Pro™ is a trademark of Brittany Halfpenny.</p>
+  </footer>
+</main>
+
+<script>
+  const CONTACT = { email: "Half_pintz@icloud.com", phone: "" };
+  const parts = ["Brittany Halfpenny", "Boulder City, Nevada", CONTACT.email, CONTACT.phone].filter(Boolean);
+  document.getElementById("contactLine").textContent = parts.join(" · ");
+  const note = document.getElementById("printNote");
+  function doPrint() {
+    try { window.print(); } catch (_) { note.textContent = "Your browser blocked the print window. Press Ctrl+P (or Cmd+P) to print this page."; }
+  }
+  document.getElementById("printBtn").addEventListener("click", doPrint);
+  // Coming from the site's "Print the specs" button: open the print window right away.
+  if (location.hash === "#print") window.addEventListener("load", () => setTimeout(doPrint, 700));
+</script>
+</body>
+</html>

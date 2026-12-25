@@ -4,275 +4,383 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LiftSim Pro</title>
-<meta name="claude:search" content="Brochure-style marketing page for LiftSim Pro, a forklift operator training simulator for warehouse, distribution and convention work. Shows real screenshots of the product, the 12-lesson curriculum, the scored evaluation, what the employer still must do under OSHA 1910.178(l), a table for checking every claim against the product, pricing and checkout, and a demo request form. Styled like industrial floor signage in safety orange, yellow, red and black.">
+<meta name="claude:search" content="Comic-book style marketing page for LiftSim Pro, a forklift operator training simulator for warehouse, distribution and convention work. Information boxes are drawn as shipping crates carried on forklifts and order pickers, with stickers, halftone dots and speech bubbles in safety orange, caution yellow, blue, red and black. Shows real product screenshots, the curriculum, the scored evaluation, a claims manifest, pricing, a demo form and a print-the-specs flyer button.">
 <meta name="description" content="LiftSim Pro is a forklift operator training simulator: 12 lessons, a pre-use inspection, a 3D simulator and a scored evaluation. Runs offline in a browser. Built around 29 CFR 1910.178(l).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Saira+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@400;500;600;700&family=Saira+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  /* Palette: safety orange, yellow, red and black on concrete. Layout idea: a printed brochure panel by panel, each panel a marked zone of the warehouse floor. */
+  /* Palette: safety orange, caution yellow, handicap blue, red and black. Layout idea: a comic book shot on a warehouse floor. Every info box is a shipping crate on a lift truck, bands are slanted comic panels on black gutters. */
   :root {
-    --concrete: #ecebe6;
-    --paper: #fbfbf8;
-    --ink: #0d0d0f;
-    --steel: #44484f;
-    --yellow: #ffc800;
     --orange: #ff6a00;
-    --red: #e0201a;
-    --display: "Saira Condensed", "Arial Narrow", Impact, sans-serif;
+    --yellow: #ffd400;
+    --blue: #0057b8;
+    --red: #e3181d;
+    --ink: #0b0b0d;
+    --white: #ffffff;
+    --steel: #3d4148;
+    --wood: #d19a52;
+    --display: "Bangers", "Impact", "Arial Narrow", sans-serif;
+    --cond: "Saira Condensed", "Arial Narrow", Impact, sans-serif;
     --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-    --stripe: repeating-linear-gradient(-45deg, var(--ink) 0 14px, var(--yellow) 14px 28px);
+    --dots: radial-gradient(rgba(0,0,0,.2) 1.6px, transparent 1.9px) 0 0 / 10px 10px;
+    --dots-w: radial-gradient(rgba(255,255,255,.18) 1.6px, transparent 1.9px) 0 0 / 10px 10px;
     color-scheme: light;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--concrete); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--ink); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
   a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 6px var(--yellow); }
-  .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
-  h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.02; margin: 0; text-wrap: balance; text-transform: uppercase; letter-spacing: 0.005em; }
-  h1 { font-size: clamp(3.2rem, 8.4vw, 6.4rem); line-height: 1.12; }
-  h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
-  h3 { font-size: 1.55rem; line-height: 1.05; }
-  p { margin: 0; }
+  :focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 8px var(--yellow); }
+  .wrap { width: min(1140px, 100% - 32px); margin-inline: auto; position: relative; }
+  h1, h2, h3, p, figure, dl, dd { margin: 0; }
+  .hd { font-family: var(--display); font-weight: 400; line-height: 1.02; letter-spacing: 0.03em; text-transform: uppercase; color: var(--hd, #fff); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 5px 5px 0 var(--ink); text-wrap: balance; }
+  h1.hd { font-size: clamp(3rem, 6.4vw, 5.2rem); line-height: 1.08; -webkit-text-stroke-width: 4px; text-shadow: 6px 6px 0 var(--ink); }
+  h2.hd { font-size: clamp(2.5rem, 5.6vw, 4.2rem); }
+  h3 { font-family: var(--cond); font-weight: 800; font-size: 1.55rem; line-height: 1.05; text-transform: uppercase; letter-spacing: 0.01em; }
+  .hl { color: var(--yellow); }
   .tag { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 
   /* top bar */
-  .bar { background: var(--ink); color: var(--paper); border-bottom: 6px solid var(--red); position: sticky; top: 0; z-index: 10; }
-  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; flex-wrap: wrap; }
-  .brand { font-family: var(--display); font-weight: 800; font-size: 1.6rem; letter-spacing: 0.04em; text-decoration: none; text-transform: uppercase; }
-  .brand span { color: var(--orange); }
-  .brand sup { font-size: 0.5em; font-family: var(--body); font-weight: 600; margin-left: 2px; }
-  nav { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; font-weight: 600; font-size: 0.95rem; }
-  nav a { text-decoration: none; opacity: 0.85; }
-  nav a:hover { opacity: 1; text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 6px; }
-  nav a.cta { background: var(--orange); color: var(--ink); padding: 8px 16px; opacity: 1; font-weight: 700; }
-  nav a.cta:hover { text-decoration: none; background: var(--yellow); }
+  .bar { background: var(--ink); color: #fff; position: sticky; top: 0; z-index: 20; border-bottom: 6px solid var(--yellow); box-shadow: 0 6px 0 var(--red); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 10px; flex-wrap: wrap; }
+  .brand { font-family: var(--display); font-size: 2rem; letter-spacing: 0.05em; text-decoration: none; text-transform: uppercase; line-height: 1; }
+  .brand span { color: var(--orange); } .brand sup { font: 600 .4em var(--body); margin-left: 2px; }
+  nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-weight: 600; font-size: 0.95rem; }
+  nav a { text-decoration: none; opacity: .9; } nav a:hover { opacity: 1; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 6px; }
+  nav a.pill { padding: 7px 14px; border: 3px solid #fff; font-family: var(--cond); font-weight: 800; letter-spacing: .05em; text-transform: uppercase; font-size: 1.05rem; opacity: 1; }
+  nav a.pill.blue { background: var(--blue); } nav a.pill.org { background: var(--orange); color: var(--ink); border-color: var(--ink); }
+  nav a.pill:hover { text-decoration: none; background: var(--yellow); color: var(--ink); }
 
   /* buttons */
-  .btn { display: inline-block; font-family: var(--display); font-weight: 800; font-size: 1.25rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; padding: 14px 26px; border: 3px solid var(--ink); cursor: pointer; background: var(--ink); color: var(--paper); transition: transform .12s ease, box-shadow .12s ease; text-align: center; }
-  .btn:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--yellow); }
-  .btn.alt { background: var(--yellow); color: var(--ink); }
-  .btn.alt:hover { box-shadow: 6px 6px 0 var(--ink); }
+  .btn { display: inline-block; font-family: var(--display); font-size: 1.55rem; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; padding: 10px 24px 8px; border: 4px solid var(--ink); background: var(--ink); color: var(--yellow); cursor: pointer; box-shadow: 6px 6px 0 var(--ink); transition: transform .1s, box-shadow .1s; text-align: center; line-height: 1.1; }
+  .btn:hover { transform: translate(-3px,-3px); box-shadow: 9px 9px 0 var(--ink); }
+  .btn:active { transform: translate(3px,3px); box-shadow: 2px 2px 0 var(--ink); }
+  .btn.y { background: var(--yellow); color: var(--ink); } .btn.b { background: var(--blue); color: #fff; } .btn.r { background: var(--red); color: #fff; } .btn.w { background: #fff; color: var(--ink); }
+
+  /* comic bands */
+  .band { position: relative; isolation: isolate; padding-block: 104px; }
+  .band::before { content: ""; position: absolute; inset: -26px 0; z-index: -1; transform: skewY(-1.6deg); background: var(--dots), var(--bg, #fff); border-block: 6px solid var(--ink); }
+  .band.alt::before { transform: skewY(1.6deg); }
+  .band.dotsw::before { background: var(--dots-w), var(--bg); }
+  .band.first { padding-top: 70px; }
+  .head { display: grid; gap: 14px; margin-bottom: 50px; max-width: 800px; }
+  .head p { font-size: 1.2rem; font-weight: 500; }
+  .on-dark { color: #fff; }
+
+  /* speech bubble, bursts, stickers */
+  .head .bubble { justify-self: start; }
+  .bubble { position: relative; background: #fff; color: var(--ink); border: 4px solid var(--ink); border-radius: 22px; padding: 14px 20px; font-family: var(--display); font-size: 1.6rem; letter-spacing: .04em; line-height: 1.1; box-shadow: 5px 5px 0 var(--ink); display: inline-block; text-transform: uppercase; }
+  .bubble::after { content: ""; position: absolute; left: 38px; bottom: -22px; width: 26px; height: 26px; background: #fff; border-right: 4px solid var(--ink); border-bottom: 4px solid var(--ink); transform: skewX(28deg) rotate(35deg); border-bottom-right-radius: 6px; }
+  .burst { position: absolute; display: grid; place-items: center; text-align: center; font-family: var(--display); letter-spacing: .04em; line-height: .95; text-transform: uppercase; color: var(--ink); width: 150px; height: 150px; padding: 26px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,2 60,20 80,8 77,31 98,36 83,50 98,64 77,69 80,92 60,80 50,98 40,80 20,92 23,69 2,64 17,50 2,36 23,31 20,8 40,20' fill='%23ffd400' stroke='%230b0b0d' stroke-width='3.5' stroke-linejoin='round'/></svg>") center / 100% 100% no-repeat; filter: drop-shadow(4px 4px 0 var(--ink)); font-size: 1.45rem; z-index: 3; }
+  .burst.r { color: #fff; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,2 60,20 80,8 77,31 98,36 83,50 98,64 77,69 80,92 60,80 50,98 40,80 20,92 23,69 2,64 17,50 2,36 23,31 20,8 40,20' fill='%23e3181d' stroke='%230b0b0d' stroke-width='3.5' stroke-linejoin='round'/></svg>"); }
+  .burst.b { color: #fff; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,2 60,20 80,8 77,31 98,36 83,50 98,64 77,69 80,92 60,80 50,98 40,80 20,92 23,69 2,64 17,50 2,36 23,31 20,8 40,20' fill='%230057b8' stroke='%230b0b0d' stroke-width='3.5' stroke-linejoin='round'/></svg>"); }
+  .st { position: absolute; z-index: 3; padding: 6px 12px 4px; border: 3px solid var(--ink); background: var(--yellow); color: var(--ink); font-family: var(--cond); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .95rem; line-height: 1.1; box-shadow: 3px 3px 0 var(--ink); transform: rotate(var(--rot, -6deg)); text-align: center; }
+  .st.r { background: var(--red); color: #fff; } .st.b { background: var(--blue); color: #fff; } .st.k { background: var(--ink); color: var(--yellow); } .st.w { background: #fff; }
+  .st.round { border-radius: 50%; width: 92px; height: 92px; display: grid; place-items: center; padding: 8px; font-size: .85rem; }
+
+  /* the lift: a crate on a pallet on the forks of a truck */
+  .lift { --truckW: 200px; --truckH: 224px; --raise: 66px; position: relative; padding: 46px 0 calc(12px + var(--raise)) calc(var(--truckW) + 26px); }
+  .lift::after { content: ""; position: absolute; left: -18px; right: -18px; bottom: 0; height: 12px; background: repeating-linear-gradient(-45deg, var(--ink) 0 10px, var(--yellow) 10px 20px); border: 3px solid var(--ink); }
+  .lift .truck { position: absolute; left: 0; bottom: 6px; width: var(--truckW); height: var(--truckH); z-index: 2; }
+  .lift .truck.pick { height: calc(var(--truckW) * 330 / 180); width: var(--truckW); }
+  .lift .mast { position: absolute; left: calc(var(--truckW) - 2px); width: 30px; top: 0; bottom: 12px; z-index: 1; background: repeating-linear-gradient(0deg, var(--ink) 0 4px, transparent 4px 52px), linear-gradient(90deg, var(--ink) 0 4px, #7c828b 4px 12px, var(--ink) 12px 16px, #aab0b8 16px 24px, var(--ink) 24px 28px); border: 3px solid var(--ink); }
+  .lift .load { position: relative; }
+  .lift .forks { position: absolute; left: -26px; bottom: 9px; width: calc(100% + 26px - 7%); height: 14px; background: #525861; border: 4px solid var(--ink); border-radius: 0 10px 10px 0; z-index: 2; }
+  .lift .forks::before { content: ""; position: absolute; left: -2px; bottom: -8px; width: 16px; height: 74px; background: var(--yellow); border: 4px solid var(--ink); }
+  .lift.rev { padding: 46px calc(var(--truckW) + 26px) calc(12px + var(--raise)) 0; }
+  .lift.rev .truck { left: auto; right: 0; transform: scaleX(-1); }
+  .lift.rev .mast { left: auto; right: calc(var(--truckW) - 2px); }
+  .lift.rev .forks { left: auto; right: -26px; border-radius: 10px 0 0 10px; }
+  .lift.rev .forks::before { left: auto; right: -2px; }
+  .pallet { height: 38px; margin: -4px -6px 0; position: relative; background:
+      linear-gradient(#b98640, #b98640) 0 0 / 100% 11px no-repeat,
+      linear-gradient(#b98640, #b98640) 0 100% / 100% 9px no-repeat,
+      linear-gradient(#6d4a22, #6d4a22) 3% 11px / 13% 18px no-repeat,
+      linear-gradient(#6d4a22, #6d4a22) 50% 11px / 13% 18px no-repeat,
+      linear-gradient(#6d4a22, #6d4a22) 97% 11px / 13% 18px no-repeat,
+      #1d1308;
+    border: 4px solid var(--ink); background-position: 0 0, 0 100%, 3% 11px, 44% 11px, 97% 11px, 0 0; }
+  .crate { position: relative; padding: 40px 30px 46px; border: 6px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
+    background:
+      linear-gradient(135deg, transparent 47.8%, rgba(0,0,0,.4) 47.8%, rgba(0,0,0,.4) 52.2%, transparent 52.2%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 3px, transparent 3px 58px),
+      var(--wood); }
+  .crate > i { position: absolute; width: 30px; height: 30px; background: #8f959c; border: 4px solid var(--ink); z-index: 2; }
+  .crate > i::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #3d4148; }
+  .crate > i:nth-of-type(1) { left: -8px; top: -8px; } .crate > i:nth-of-type(2) { right: -8px; top: -8px; } .crate > i:nth-of-type(3) { left: -8px; bottom: -8px; } .crate > i:nth-of-type(4) { right: -8px; bottom: -8px; }
+  .crate .stencil { position: absolute; left: 30px; font-family: var(--cond); font-weight: 800; letter-spacing: .22em; font-size: .9rem; color: rgba(11,11,13,.78); text-transform: uppercase; }
+  .crate .stencil.t { top: 11px; } .crate .stencil.b { bottom: 13px; }
+  .label { position: relative; background: #fff; border: 5px solid var(--ink); padding: 24px 26px; z-index: 1; }
+  .label.dark { background: var(--ink); color: #fff; border-color: #fff; outline: 5px solid var(--ink); }
+  .label.orange { background: var(--orange); } .label.yellow { background: var(--yellow); }
+  .carton { position: relative; background: #d8a85f; border: 5px solid var(--ink); padding: 14px 8px 12px; text-align: center; box-shadow: 4px 4px 0 var(--ink); }
+  .carton::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 26px; transform: translateX(-50%); background: rgba(255,255,255,.5); border-inline: 2px solid rgba(0,0,0,.25); }
+  .carton b, .carton span { position: relative; z-index: 1; }
+  .carton b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(2.6rem, 5vw, 4rem); line-height: .95; color: var(--ink); background: var(--yellow); border: 4px solid var(--ink); padding: 4px 0 0; margin-inline: 16px; }
+  .carton span { display: block; margin-top: 8px; font-family: var(--cond); font-weight: 800; letter-spacing: .05em; text-transform: uppercase; font-size: .95rem; line-height: 1.1; background: #fff; border: 3px solid var(--ink); padding: 2px 6px; margin-inline: 8px; }
+  .cartons { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; padding: 22px 18px 18px; }
 
   /* photo / screenshot slots */
-  .slot { margin: 0; border: 4px solid var(--ink); background: var(--paper); }
-  .slot .frame { position: relative; aspect-ratio: 16 / 10; background: #d7d7d2; overflow: hidden; }
+  .slot { background: #fff; border: 4px solid var(--ink); }
+  .slot .frame { position: relative; aspect-ratio: 16 / 10; background: #cfcfca; overflow: hidden; }
   .slot .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .slot figcaption { padding: 10px 14px 12px; font-size: 0.9rem; line-height: 1.4; border-top: 4px solid var(--ink); background: var(--paper); color: #2b3037; }
-  .slot figcaption b { font-family: var(--display); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink); display: block; }
-  .slot .ph { display: none; position: absolute; inset: 0; place-items: center; text-align: center; padding: 16px; background: repeating-linear-gradient(-45deg, #dcdcd6 0 12px, #e8e8e3 12px 24px); color: var(--steel); }
-  .slot .ph span { background: var(--paper); border: 3px dashed var(--ink); padding: 10px 14px; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1.5; }
-  .slot.empty img { display: none; }
-  .slot.empty .ph { display: grid; }
+  .slot figcaption { padding: 10px 14px 12px; font-size: .92rem; line-height: 1.4; border-top: 4px solid var(--ink); background: var(--yellow); }
+  .slot figcaption b { font-family: var(--cond); font-size: 1.15rem; text-transform: uppercase; letter-spacing: .03em; display: block; line-height: 1.1; }
+  .slot .ph { display: none; position: absolute; inset: 0; place-items: center; text-align: center; padding: 14px; background: var(--dots), #e8e8e2; }
+  .slot .ph span { background: #fff; border: 3px dashed var(--ink); padding: 9px 12px; font: 700 .72rem/1.5 var(--mono); letter-spacing: .04em; }
+  .slot.empty img { display: none; } .slot.empty .ph { display: grid; }
+  .hero .slot.empty .frame { aspect-ratio: auto; } .hero .slot.empty .ph { position: relative; inset: auto; }
+  .plate dd { overflow-wrap: anywhere; }
+  .panel { box-shadow: 8px 8px 0 var(--ink); position: relative; }
 
   /* hero */
-  .hero { padding-block: 56px 64px; background: var(--orange); }
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: center; }
-  .zone { display: inline-flex; gap: 10px; align-items: center; margin-bottom: 20px; }
-  .zone i { width: 38px; height: 12px; background: var(--stripe); display: inline-block; }
-  .hero h1 em { font-style: normal; background: var(--ink); color: var(--yellow); padding: 0 0.12em; display: inline-block; line-height: 1; margin-block: 0.04em; }
-  .lede { margin-top: 24px; font-size: 1.25rem; max-width: 34em; color: var(--ink); font-weight: 500; }
-  .actions { margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap; }
-  .facts { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--ink); }
-  .hero .slot { box-shadow: 10px 10px 0 var(--ink); }
-  .hero .slot .frame { aspect-ratio: 4 / 3; }
-  .hero .slot.empty .ph { background: #d9d9d4; padding: 14px; }
-  .plate { position: relative; background: #f1f1ec; border: 4px solid var(--ink); padding: 22px 22px 16px; width: 100%; margin: 0; }
-  .plate::before, .plate::after { content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #8b9097; border: 2px solid var(--ink); top: 10px; }
-  .plate::before { left: 10px; } .plate::after { right: 10px; }
-  .plate h2 { font-size: 1.05rem; letter-spacing: 0.14em; text-align: center; margin: -6px -4px 10px; padding: 8px; background: var(--red); color: #fff; }
-  .plate .row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 8px 0; border-top: 2px solid var(--ink); text-align: left; }
-  .plate dt { font-family: var(--mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--steel); }
-  .plate dd { margin: 0; font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1; text-align: right; font-variant-numeric: tabular-nums; }
-  .plate dd small { font-size: 0.9rem; font-weight: 700; }
+  .hero { --bg: repeating-conic-gradient(from 0deg at 70% 48%, #ff7e22 0 5deg, #ff6a00 5deg 10deg); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 36px; align-items: center; }
+  .zone { display: inline-block; margin-bottom: 16px; background: var(--ink); color: var(--yellow); padding: 6px 12px; transform: rotate(-1.5deg); }
+  .lede { margin-top: 26px; font-size: 1.25rem; font-weight: 600; max-width: 33em; background: #fff; border: 4px solid var(--ink); padding: 14px 18px; box-shadow: 6px 6px 0 var(--ink); }
+  .actions { margin-top: 30px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .facts { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+  .facts span { background: var(--ink); color: var(--yellow); padding: 4px 10px; }
+  .hero .lift { --truckW: 188px; --truckH: 210px; }
+  .hero .crate { padding: 38px 24px 44px; }
+  .hero .label { padding: 14px; }
+  .hero .slot { border-width: 4px; } .hero .slot .frame { aspect-ratio: 4 / 3; }
+  .hero .slot.empty .ph { background: #e4e4de; padding: 12px; }
+  .plate { position: relative; background: #f1f1ec; border: 4px solid var(--ink); padding: 18px 16px 10px; width: 100%; }
+  .plate h2 { font: 800 .85rem var(--cond); letter-spacing: .14em; text-transform: uppercase; text-align: center; margin: -4px -2px 6px; padding: 6px; background: var(--red); color: #fff; }
+  .plate .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 5px 0; border-top: 2px solid var(--ink); }
+  .plate dt { font: 700 .62rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--steel); }
+  .plate dd { font-family: var(--cond); font-weight: 800; font-size: 1.1rem; line-height: 1; text-align: right; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+  .plate dd small { font-size: .8rem; }
 
-  .stripe { height: 22px; background: var(--stripe); }
+  /* glance */
+  .glance { --bg: var(--yellow); padding-block: 90px; }
+  .glance .lift { --truckW: 200px; }
 
-  /* at a glance */
-  .glance { background: var(--ink); color: var(--paper); border-bottom: 6px solid var(--red); }
-  .glance .wrap { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .glance .n { padding: 26px 14px; text-align: center; border-right: 2px solid #2a2c31; }
-  .glance .n:last-child { border-right: 0; }
-  .glance b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1; color: var(--yellow); font-variant-numeric: tabular-nums; }
-  .glance span { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #cfd2d6; }
-
-  section { padding-block: 84px; position: relative; }
-  .head { display: grid; gap: 14px; margin-bottom: 44px; max-width: 780px; }
-  .head p { color: #2b3037; font-size: 1.15rem; }
-
-  /* gallery */
-  .gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
-  .gallery .slot { grid-column: span 2; }
-  .gallery .slot:nth-child(n+4) { grid-column: span 3; }
+  /* screenshots gallery */
+  .seeit { --bg: #fff; }
+  .seeit .hd { --hd: var(--orange); }
+  .gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px; }
+  .gallery .slot { grid-column: span 2; } .gallery .slot:nth-child(n+4) { grid-column: span 3; }
+  .gallery .slot:nth-child(odd) { transform: rotate(-.8deg); } .gallery .slot:nth-child(even) { transform: rotate(.7deg); }
+  .gallery .slot { box-shadow: 8px 8px 0 var(--ink); }
 
   /* standard */
-  .compliance { background: var(--ink); color: var(--paper); }
-  .compliance .head p { color: #cfd2d6; }
-  .compliance h2 em { font-style: normal; color: var(--orange); }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 4px solid var(--paper); }
-  .split > div { padding: 30px; }
-  .split > div:first-child { background: var(--orange); color: var(--ink); }
-  .split h3 { margin-bottom: 14px; }
-  .split ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-  .split li { padding-left: 28px; position: relative; font-weight: 500; }
-  .split > div:first-child li::before { content: "✓"; position: absolute; left: 0; font-weight: 800; }
-  .split > div:last-child li::before { content: "→"; position: absolute; left: 0; color: var(--orange); font-weight: 800; }
-  .split .cite { margin-top: 16px; opacity: 0.8; }
-  .note { margin-top: 22px; color: #cfd2d6; max-width: 46em; }
+  .standard { --bg: var(--blue); color: #fff; }
+  .standard .head p, .standard .note { color: #fff; }
+  .standard .stack { display: grid; gap: 66px; }
+  .standard .lift { --truckW: 210px; }
+  .label ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .label li { padding-left: 30px; position: relative; font-weight: 600; }
+  .label.orange li::before { content: "✓"; position: absolute; left: 0; font-weight: 800; font-size: 1.2rem; }
+  .label.dark li::before { content: "▶"; position: absolute; left: 0; color: var(--orange); font-size: .9rem; top: .25em; }
+  .label h3 { margin-bottom: 12px; font-size: 2rem; }
+  .cite { margin-top: 14px; opacity: .85; }
+  .note { margin-top: 56px; max-width: 48em; font-weight: 500; }
 
   /* curriculum */
-  .path { background: var(--paper); border-block: 4px solid var(--ink); }
-  .pathgrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 48px; align-items: start; }
-  .steps { list-style: none; margin: 0; padding: 0; position: relative; }
-  .steps::before { content: ""; position: absolute; left: 31px; top: 20px; bottom: 20px; border-left: 6px dashed var(--orange); }
-  .steps li { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 22px; padding: 16px 0; }
-  .num { z-index: 1; width: 64px; height: 64px; background: var(--ink); color: var(--yellow); font-family: var(--display); font-weight: 800; font-size: 2.2rem; display: grid; place-items: center; border: 4px solid var(--ink); outline: 4px solid var(--orange); outline-offset: -8px; }
-  .steps h3 { margin-bottom: 4px; }
-  .steps p { color: #2b3037; max-width: 46em; font-size: 1rem; }
-  .steps .meta { margin-top: 6px; color: var(--steel); }
-  .lessons { border: 4px solid var(--ink); background: var(--paper); position: sticky; top: 90px; }
-  .lessons h3 { background: var(--ink); color: var(--yellow); padding: 12px 18px; }
-  .lessons ol { margin: 0; padding: 8px 18px 14px 50px; display: grid; gap: 2px; }
-  .lessons li { padding: 5px 0; border-bottom: 1px solid #d6d6d0; font-weight: 500; font-size: 0.98rem; line-height: 1.3; }
-  .lessons li:last-child { border-bottom: 0; }
-  .lessons li::marker { font-family: var(--mono); font-weight: 700; color: var(--red); }
-  .lessons li.hl { font-weight: 700; background: linear-gradient(transparent 55%, var(--yellow) 55%); }
+  .path { --bg: var(--yellow); }
+  .pathgrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 52px; align-items: start; }
+  .steps { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 18px; }
+  .steps li { display: grid; grid-template-columns: 70px 1fr; gap: 18px; background: #fff; border: 4px solid var(--ink); padding: 14px 18px 14px 14px; box-shadow: 6px 6px 0 var(--ink); }
+  .steps li:nth-child(even) { transform: translateX(10px); }
+  .num { width: 70px; height: 70px; background: var(--ink); color: var(--yellow); font-family: var(--display); font-size: 3rem; line-height: 1; display: grid; place-items: center; padding-top: 4px; border: 4px solid var(--ink); outline: 4px solid var(--orange); outline-offset: -9px; }
+  .steps h3 { margin-bottom: 3px; } .steps p { font-size: 1rem; color: #1e2126; }
+  .steps .meta { margin-top: 5px; color: var(--red); }
+  .lessons { background: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); position: sticky; top: 100px; transform: rotate(1.2deg); }
+  .lessons::before { content: ""; position: absolute; left: 50%; top: -18px; width: 120px; height: 34px; transform: translateX(-50%) rotate(-2deg); background: rgba(255,255,255,.7); border: 3px solid var(--ink); }
+  .lessons h3 { background: var(--ink); color: var(--yellow); padding: 16px 18px 10px; font-size: 1.9rem; }
+  .lessons ol { margin: 0; padding: 10px 18px 16px 50px; display: grid; }
+  .lessons li { padding: 6px 0; border-bottom: 2px dashed #b5b5ae; font-weight: 600; font-size: .98rem; line-height: 1.3; }
+  .lessons li:last-child { border-bottom: 0; } .lessons li::marker { font: 700 .95rem var(--mono); color: var(--red); }
+  .lessons li.hl { background: linear-gradient(transparent 55%, var(--yellow) 55%); color: var(--ink); }
 
   /* evaluation */
-  #evaluation { background: var(--yellow); border-bottom: 4px solid var(--ink); }
-  #evaluation .head p, #evaluation .tag { color: var(--ink); }
-  .score { display: grid; gap: 10px; margin-bottom: 36px; }
-  .scorebar { position: relative; display: flex; height: 64px; border: 4px solid var(--ink); background: var(--paper); font-family: var(--display); font-weight: 800; text-transform: uppercase; }
-  .scorebar div { display: grid; place-items: center; font-size: 1.15rem; letter-spacing: 0.05em; }
-  .scorebar .a { width: 15%; background: var(--orange); border-right: 4px solid var(--ink); }
-  .scorebar .b { width: 85%; }
-  .passline { position: absolute; left: 80%; top: -14px; bottom: -14px; width: 0; border-left: 4px solid var(--red); }
-  .passline span { position: absolute; top: -30px; left: 8px; white-space: nowrap; color: var(--red); font-family: var(--mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; }
-  .scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.75rem; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .evalgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-  .stop { background: var(--ink); color: var(--paper); padding: 28px; border: 4px solid var(--ink); border-top: 14px solid var(--red); }
-  .stop h3 { color: var(--orange); margin-bottom: 14px; display: flex; gap: 12px; align-items: center; }
-  .stop h3::before { content: ""; width: 26px; height: 26px; background: var(--red); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); flex: none; }
-  .stop ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-  .stop li { padding-left: 22px; position: relative; }
-  .stop li::before { content: "×"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
-  .evalnote { margin-top: 22px; padding: 18px 20px; border: 4px solid var(--ink); background: var(--paper); font-size: 1rem; }
+  .evaluation { --bg: var(--red); color: #fff; }
+  .evaluation .head p { color: #fff; }
+  .score { display: grid; gap: 10px; margin-bottom: 70px; }
+  .scorebar { position: relative; display: flex; height: 74px; border: 5px solid var(--ink); background: #fff; color: var(--ink); font-family: var(--display); letter-spacing: .05em; text-transform: uppercase; box-shadow: 8px 8px 0 var(--ink); }
+  .scorebar div { display: grid; place-items: center; font-size: 1.6rem; padding-top: 4px; }
+  .scorebar .a { width: 15%; background: var(--orange); border-right: 5px solid var(--ink); } .scorebar .b { width: 85%; }
+  .passline { position: absolute; left: 80%; top: -16px; bottom: -16px; border-left: 6px solid var(--ink); }
+  .passline span { position: absolute; top: -34px; right: 10px; white-space: nowrap; background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); padding: 2px 8px; font: 700 .8rem var(--mono); letter-spacing: .06em; }
+  .scale { display: flex; justify-content: space-between; font: 700 .8rem var(--mono); color: #fff; }
+  .evalgrid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; }
+  .evaltxt { display: grid; gap: 26px; justify-items: start; }
+  .evaltxt .bubble { font-size: 2rem; }
+  .evaltxt p { font-weight: 500; font-size: 1.1rem; background: #fff; color: var(--ink); border: 4px solid var(--ink); padding: 16px 18px; box-shadow: 6px 6px 0 var(--ink); }
+  .evaluation .lift { --truckW: 170px; }
+  .evaluation .lift .truck.pick { width: 170px; }
 
-  /* claims */
-  .tablewrap { overflow-x: auto; border: 4px solid var(--ink); background: var(--paper); }
+  /* claims manifest */
+  .claims { --bg: #fff; }
+  .claims .hd { --hd: var(--blue); }
+  .manifest { position: relative; background: #fff; border: 5px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); }
+  .manifest .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; background: var(--ink); color: var(--yellow); padding: 12px 18px 6px; font-family: var(--display); font-size: 1.9rem; letter-spacing: .06em; text-transform: uppercase; }
+  .manifest .top small { font: 700 .75rem var(--mono); color: #fff; letter-spacing: .08em; }
+  .tablewrap { overflow-x: auto; }
   table { border-collapse: collapse; width: 100%; min-width: 640px; }
-  th, td { text-align: left; padding: 13px 16px; border-bottom: 2px solid var(--ink); vertical-align: top; font-size: 1rem; }
-  th { background: var(--ink); color: var(--yellow); font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 1.05rem; }
-  tr:last-child td { border-bottom: 0; }
-  td:first-child { font-weight: 600; }
-  td .tag { color: var(--red); }
-  .verified { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  .verified .seal { background: var(--red); color: #fff; padding: 6px 12px; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 3px solid var(--ink); vertical-align: top; }
+  th { background: var(--yellow); font: 800 1.05rem var(--cond); letter-spacing: .08em; text-transform: uppercase; border-bottom: 5px solid var(--ink); }
+  tbody tr:nth-child(even) { background: #f3f6fb; } tr:last-child td { border-bottom: 0; } td:first-child { font-weight: 700; } td .tag { color: var(--red); }
+  .stamp { position: absolute; right: 22px; bottom: -34px; transform: rotate(-9deg); border: 6px double var(--red); color: var(--red); padding: 4px 18px 0; font: 400 2.6rem var(--display); letter-spacing: .1em; background: rgba(255,255,255,.92); z-index: 2; }
+  .verified { margin-top: 58px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-weight: 600; }
+  .verified .seal { background: var(--red); color: #fff; padding: 5px 12px; }
 
   /* about */
-  .about { background: var(--ink); color: var(--paper); }
-  .about .wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; }
-  .about .slot { box-shadow: 10px 10px 0 var(--orange); border-color: var(--paper); }
+  .about { --bg: var(--ink); color: #fff; }
+  .about::before { background: radial-gradient(rgba(255,106,0,.25) 1.8px, transparent 2px) 0 0 / 12px 12px, var(--ink); border-color: var(--orange); }
+  .about .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 60px; align-items: center; }
+  .about .slot { box-shadow: 10px 10px 0 var(--orange); border-color: #fff; transform: rotate(-2deg); }
   .about .slot .frame { aspect-ratio: 4 / 5; }
-  .about h2 em { font-style: normal; color: var(--yellow); }
-  .about p { color: #d8dadd; margin-top: 18px; max-width: 36em; }
-  .creds { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-  .creds li { padding: 12px 16px; border-left: 8px solid var(--orange); background: #1a1b1f; font-weight: 600; }
-  .creds li span { display: block; font-weight: 400; color: #b9bcc2; font-size: 0.95rem; }
+  .about .tape { position: absolute; left: 50%; top: -16px; width: 110px; height: 32px; background: rgba(255,255,255,.75); transform: translateX(-50%) rotate(3deg); border: 3px solid var(--ink); z-index: 3; }
+  .about p { color: #e4e6e9; margin-top: 18px; max-width: 36em; font-size: 1.12rem; }
+  .creds { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .creds li { padding: 12px 16px; border: 3px solid #fff; border-left: 14px solid var(--orange); background: #17181c; font-family: var(--cond); font-weight: 800; font-size: 1.25rem; text-transform: uppercase; letter-spacing: .03em; }
+  .creds li span { display: block; font: 400 .95rem var(--body); text-transform: none; letter-spacing: 0; color: #b9bcc2; }
 
   /* audiences */
-  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-  .card { background: var(--paper); border: 4px solid var(--ink); border-top-width: 16px; padding: 22px 20px 24px; display: grid; gap: 10px; align-content: start; }
-  .card:nth-child(1) { border-top-color: var(--orange); } .card:nth-child(2) { border-top-color: var(--yellow); } .card:nth-child(3) { border-top-color: var(--red); } .card:nth-child(4) { border-top-color: var(--ink); }
-  .card .tag { color: var(--steel); }
-  .card p { font-size: 1rem; color: #2b3037; }
-  .strip { margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .who { --bg: var(--orange); }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .card { background: #fff; border: 5px solid var(--ink); border-top-width: 20px; padding: 20px 18px 24px; display: grid; gap: 10px; align-content: start; box-shadow: 7px 7px 0 var(--ink); }
+  .card:nth-child(1) { border-top-color: var(--yellow); } .card:nth-child(2) { border-top-color: var(--blue); } .card:nth-child(3) { border-top-color: var(--red); } .card:nth-child(4) { border-top-color: var(--ink); }
+  .card .tag { color: var(--steel); } .card p { font-size: 1rem; }
+  .strip { margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .strip .slot { box-shadow: 7px 7px 0 var(--ink); }
 
   /* practical */
-  .practical { background: var(--paper); border-block: 4px solid var(--ink); }
-  .pgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; }
-  .specs { display: grid; gap: 0; border: 4px solid var(--ink); }
-  .spec { padding: 18px 20px; border-bottom: 4px solid var(--ink); }
-  .spec:last-child { border-bottom: 0; }
-  .spec h3 { margin-bottom: 6px; }
-  .spec:nth-child(odd) h3 { color: var(--red); }
-  .spec p { font-size: 1rem; color: #2b3037; }
-  .trucks { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
-  .trucks span { border: 3px solid var(--ink); padding: 6px 14px; font-family: var(--display); font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.04em; background: var(--orange); line-height: 1.1; }
-  .trucks span small { display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.04em; font-weight: 700; }
+  .practical { --bg: #fff; }
+  .practical .hd { --hd: var(--red); }
+  .pgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 52px; align-items: start; }
+  .specs { display: grid; gap: 16px; }
+  .spec { padding: 14px 18px; background: #fff; border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); border-left: 16px solid var(--blue); }
+  .spec:nth-child(even) { border-left-color: var(--orange); }
+  .spec h3 { margin-bottom: 4px; } .spec p { font-size: 1rem; }
+  .trucks { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .trucks span { border: 4px solid var(--ink); padding: 6px 14px 4px; font-family: var(--cond); font-weight: 800; font-size: 1.15rem; text-transform: uppercase; background: var(--yellow); line-height: 1.1; box-shadow: 4px 4px 0 var(--ink); }
+  .trucks span small { display: block; font: 700 .62rem var(--mono); letter-spacing: .04em; }
 
   /* pricing */
-  .pricing { background: var(--yellow); border-bottom: 4px solid var(--ink); }
-  .pricing .head p { color: var(--ink); }
-  .pricing .tag { color: var(--ink); }
-  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-  .plan { background: var(--paper); border: 4px solid var(--ink); padding: 24px; display: grid; gap: 12px; align-content: start; box-shadow: 8px 8px 0 var(--ink); }
-  .plan .price { font-family: var(--display); font-weight: 800; font-size: 3rem; line-height: 1; font-variant-numeric: tabular-nums; }
-  .plan .price small { font-size: 1rem; font-family: var(--mono); font-weight: 700; color: var(--steel); }
-  .plan .seats { font-family: var(--mono); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--red); }
-  .plan p { font-size: 1rem; color: #2b3037; }
-  .plan .btn { width: 100%; }
-  .plan.soon { border-style: dashed; box-shadow: none; }
+  .pricing { --bg: var(--yellow); }
+  .pricing .lift { --truckW: 200px; }
+  .planbox { display: grid; gap: 14px; }
+  .planbox .seats { font: 700 .85rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--red); }
+  .planbox .price { font-family: var(--display); font-size: 5rem; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .planbox .price small { font: 700 1rem var(--mono); color: var(--steel); }
+  .planbox select { max-width: 100%; }
+  .planbox .actions { margin-top: 4px; }
+  .includes { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .includes li { padding-left: 26px; position: relative; font-weight: 600; font-size: 1rem; } .includes li::before { content: "✓"; position: absolute; left: 0; color: var(--blue); font-weight: 800; }
 
   /* form */
-  .demo { background: var(--orange); border-bottom: 4px solid var(--ink); }
-  .demo .head p { color: var(--ink); font-weight: 500; }
-  .demo .tag { color: var(--ink); }
-  .demo .wrap.two { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
+  .demo { --bg: var(--orange); }
+  .demo .wrap.two { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
   .demo .head { margin-bottom: 0; }
-  form { background: var(--paper); border: 4px solid var(--ink); padding: 28px; display: grid; gap: 16px; box-shadow: 10px 10px 0 var(--ink); }
-  label { display: grid; gap: 6px; font-weight: 600; font-size: 0.95rem; }
+  form { background: #fff; border: 5px solid var(--ink); padding: 28px; display: grid; gap: 16px; box-shadow: 10px 10px 0 var(--ink); }
+  label { display: grid; gap: 6px; font-weight: 700; font-size: .95rem; }
   input, select, textarea { font: inherit; font-weight: 500; padding: 11px 12px; border: 3px solid var(--ink); background: #fff; color: var(--ink); border-radius: 0; width: 100%; }
   textarea { min-height: 92px; resize: vertical; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .req { color: var(--red); }
-  button.btn { width: 100%; }
-  .out { display: none; border: 4px solid var(--ink); background: var(--yellow); padding: 20px; gap: 12px; }
+  .req { color: var(--red); } form button.btn { width: 100%; }
+  .out { display: none; border: 5px solid var(--ink); background: var(--yellow); padding: 20px; gap: 12px; box-shadow: 8px 8px 0 var(--ink); margin-top: 50px; }
   .out.show { display: grid; }
-  .out pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 0.85rem; background: var(--paper); border: 3px solid var(--ink); padding: 12px; }
-  .out .btn { font-size: 1.05rem; padding: 10px 18px; width: auto; }
-  .out .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-  .err { color: var(--red); font-weight: 600; min-height: 1.2em; font-size: 0.95rem; }
+  .out pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: .85rem var(--mono); background: #fff; border: 3px solid var(--ink); padding: 12px; }
+  .out .btn { font-size: 1.2rem; padding: 8px 16px 6px; width: auto; } .out .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .err { color: var(--red); font-weight: 700; min-height: 1.2em; font-size: .95rem; }
 
   /* faq */
-  .faq { background: var(--paper); }
-  details { border-bottom: 3px solid var(--ink); }
-  details:first-of-type { border-top: 3px solid var(--ink); }
-  summary { cursor: pointer; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.5rem; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq { --bg: #fff; } .faq .hd { --hd: var(--blue); }
+  details { border: 4px solid var(--ink); background: #fff; margin-bottom: 14px; box-shadow: 5px 5px 0 var(--ink); }
+  summary { cursor: pointer; font: 800 1.4rem var(--cond); text-transform: uppercase; padding: 14px 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--ink); background: var(--orange); width: 34px; height: 34px; display: grid; place-items: center; flex: none; font-size: 1.5rem; }
-  details[open] summary::after { content: "–"; }
-  details p { padding: 0 0 20px; max-width: 46em; color: #2b3037; }
+  summary::after { content: "+"; background: var(--orange); border: 3px solid var(--ink); width: 34px; height: 34px; display: grid; place-items: center; flex: none; font-size: 1.5rem; line-height: 1; }
+  details[open] summary { background: var(--yellow); border-bottom: 4px solid var(--ink); } details[open] summary::after { content: "–"; }
+  details p { padding: 14px 18px 18px; max-width: 48em; }
 
-  footer { background: var(--ink); color: #cfd2d6; padding-block: 36px; font-size: 0.9rem; border-top: 8px solid var(--red); }
-  footer .wrap { display: grid; gap: 10px; }
-  footer strong { color: var(--paper); }
+  footer { background: var(--ink); color: #cfd2d6; padding-block: 44px; font-size: .9rem; margin-top: 30px; border-top: 6px solid var(--yellow); }
+  footer .wrap { display: grid; gap: 10px; } footer strong { color: #fff; }
 
-  @media (max-width: 920px) {
-    .hero .wrap, .demo .wrap.two, .split, .evalgrid, .about .wrap, .pgrid, .pathgrid { grid-template-columns: 1fr; }
+  @media (max-width: 960px) {
+    .hero .wrap, .demo .wrap.two, .evalgrid, .about .wrap, .pgrid, .pathgrid { grid-template-columns: 1fr; }
     .gallery { grid-template-columns: 1fr 1fr; } .gallery .slot, .gallery .slot:nth-child(n+4) { grid-column: span 1; } .gallery .slot:first-child { grid-column: span 2; }
-    .cards { grid-template-columns: 1fr 1fr; }
-    .glance .wrap { grid-template-columns: repeat(3, 1fr); } .glance .n:nth-child(3) { border-right: 0; } .glance .n { border-bottom: 2px solid #2a2c31; }
-    .lessons { position: static; }
+    .cards { grid-template-columns: 1fr 1fr; } .lessons { position: static; }
     .about .slot { max-width: 420px; }
   }
-  @media (max-width: 560px) {
+  @media (max-width: 720px) {
     body { font-size: 17px; }
-    section { padding-block: 60px; }
-    .cards, .grid2, .strip, .gallery { grid-template-columns: 1fr; } .gallery .slot, .gallery .slot:first-child, .gallery .slot:nth-child(n+4) { grid-column: auto; }
-    .glance .wrap { grid-template-columns: repeat(2, 1fr); } .glance .n:nth-child(3) { border-right: 2px solid #2a2c31; } .glance .n:nth-child(2n) { border-right: 0; }
-    .steps li { grid-template-columns: 52px 1fr; gap: 16px; }
-    .num { width: 52px; height: 52px; font-size: 1.8rem; } .steps::before { left: 25px; }
-    .split > div, .stop, form { padding: 20px; }
-    nav { gap: 12px; } nav a:not(.cta) { display: none; }
-    .scorebar div { font-size: 0.85rem; }
+    .band { padding-block: 80px; }
+    .cards, .grid2, .strip, .gallery { grid-template-columns: 1fr; } .gallery .slot, .gallery .slot:first-child, .gallery .slot:nth-child(n+4) { grid-column: auto; transform: none; }
+    .lift, .lift.rev { padding: 20px 0 30px; } .lift .truck, .lift .mast, .lift .forks { display: none; } .lift .pallet { margin-inline: 0; }
+    .cartons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .crate { padding: 40px 16px 46px; } .label { padding: 16px; }
+    .steps li { grid-template-columns: 54px 1fr; } .num { width: 54px; height: 54px; font-size: 2.2rem; } .steps li:nth-child(even) { transform: none; }
+    nav a:not(.pill) { display: none; } nav { gap: 8px; }
+    .lift::after { left: 0; right: 0; }
+    .st { max-width: 70vw; } .crate > .st { right: auto !important; left: 6px !important; }
+    .burst { right: 6px !important; width: 110px; height: 110px; font-size: 1.05rem; padding: 18px; }
+    .scorebar div { font-size: 1rem; } .plate dd { font-size: 1.05rem; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="cwclip"><path d="M10 132 Q10 112 30 112 H84 V206 H10 Z"/></clipPath>
+  </defs>
+  <!-- Sit-down counterbalance, facing right. Front edge at x=214; mast is drawn in CSS. -->
+  <symbol id="cb" viewBox="0 0 214 240">
+    <ellipse cx="108" cy="234" rx="104" ry="5" fill="#000" opacity=".28"/>
+    <path d="M10 132 Q10 112 30 112 H84 V206 H10 Z" fill="#14141a"/>
+    <g clip-path="url(#cwclip)"><path d="M-10 214 L60 112 M12 214 L82 112 M34 214 L104 112 M56 214 L126 112" stroke="#ffd400" stroke-width="12"/></g>
+    <path d="M10 132 Q10 112 30 112 H84 V206 H10 Z" fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M80 140 H198 L206 206 H80 Z" fill="#ff6a00" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M92 150 H190" stroke="#ffb066" stroke-width="5" stroke-linecap="round"/>
+    <path d="M150 160 H196 V184 H150 Z" fill="#ffd400" stroke="#000" stroke-width="4"/>
+    <path d="M88 140 V90 Q88 84 94 84 H102 Q108 84 108 90 V124 H136 Q144 124 144 132 V140 Z" fill="#23232b" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M178 140 L168 100" stroke="#000" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="166" cy="96" rx="15" ry="5" transform="rotate(-22 166 96)" fill="#333" stroke="#000" stroke-width="4"/>
+    <rect x="104" y="82" width="30" height="46" rx="9" fill="#0057b8" stroke="#000" stroke-width="5"/>
+    <path d="M113 86 V124 M125 86 V124" stroke="#ffd400" stroke-width="5"/>
+    <path d="M128 98 L161 97" stroke="#000" stroke-width="14" stroke-linecap="round"/>
+    <path d="M128 98 L161 97" stroke="#0057b8" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="119" cy="66" r="15" fill="#f1c7a0" stroke="#000" stroke-width="5"/>
+    <path d="M102 64 Q104 42 120 42 Q137 42 137 64 Z" fill="#ffd400" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M98 64 H146" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+    <path d="M92 84 V30" stroke="#000" stroke-width="10" stroke-linecap="round"/><path d="M92 84 V30" stroke="#ffd400" stroke-width="4" stroke-linecap="round"/>
+    <path d="M200 140 V30" stroke="#000" stroke-width="10" stroke-linecap="round"/><path d="M200 140 V30" stroke="#ffd400" stroke-width="4" stroke-linecap="round"/>
+    <rect x="84" y="20" width="124" height="15" rx="4" fill="#ffd400" stroke="#000" stroke-width="5"/>
+    <path d="M98 22 V33 M112 22 V33 M126 22 V33 M140 22 V33 M154 22 V33 M168 22 V33 M182 22 V33" stroke="#000" stroke-width="3"/>
+    <g><circle cx="52" cy="206" r="26" fill="#121214" stroke="#000" stroke-width="5"/><circle cx="52" cy="206" r="11" fill="#9aa0a6" stroke="#000" stroke-width="4"/><circle cx="52" cy="206" r="4" fill="#ffd400"/></g>
+    <g><circle cx="162" cy="200" r="32" fill="#121214" stroke="#000" stroke-width="5"/><circle cx="162" cy="200" r="14" fill="#9aa0a6" stroke="#000" stroke-width="4"/><circle cx="162" cy="200" r="5" fill="#ffd400"/><path d="M162 168 V232 M130 200 H194" stroke="#000" stroke-width="3" opacity=".5"/></g>
+  </symbol>
+  <!-- Order picker with raised operator platform, facing right. Front edge at x=180. -->
+  <symbol id="op" viewBox="0 0 180 330">
+    <ellipse cx="92" cy="324" rx="88" ry="5" fill="#000" opacity=".28"/>
+    <path d="M8 268 H168 V312 H8 Z" fill="#ff6a00" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M18 278 H158" stroke="#ffb066" stroke-width="5" stroke-linecap="round"/>
+    <rect x="8" y="296" width="160" height="16" fill="#14141a" stroke="#000" stroke-width="4"/>
+    <path d="M30 296 V312 M50 296 V312 M70 296 V312 M90 296 V312 M110 296 V312 M130 296 V312 M150 296 V312" stroke="#ffd400" stroke-width="5"/>
+    <path d="M150 268 V222" stroke="#000" stroke-width="10"/><path d="M150 268 V222" stroke="#9aa0a6" stroke-width="4"/>
+    <rect x="62" y="236" width="116" height="16" rx="2" fill="#ffd400" stroke="#000" stroke-width="5"/>
+    <path d="M70 244 H170" stroke="#000" stroke-width="4" stroke-dasharray="10 8"/>
+    <path d="M70 236 V198 M70 236 V198" stroke="#000" stroke-width="9" stroke-linecap="round"/><path d="M70 236 V198" stroke="#ffd400" stroke-width="3" stroke-linecap="round"/>
+    <rect x="66" y="196" width="34" height="9" rx="3" fill="#ffd400" stroke="#000" stroke-width="4"/>
+    <rect x="102" y="156" width="26" height="42" rx="7" fill="#e3181d" stroke="#000" stroke-width="5"/>
+    <rect x="102" y="196" width="11" height="42" fill="#23232b" stroke="#000" stroke-width="5"/><rect x="117" y="196" width="11" height="42" fill="#23232b" stroke="#000" stroke-width="5"/>
+    <path d="M106 160 V192 M122 160 V192" stroke="#ffd400" stroke-width="4"/>
+    <path d="M126 170 L168 192" stroke="#000" stroke-width="13" stroke-linecap="round"/><path d="M126 170 L168 192" stroke="#e3181d" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="115" cy="140" r="14" fill="#f1c7a0" stroke="#000" stroke-width="5"/>
+    <path d="M99 138 Q101 118 116 118 Q131 118 131 138 Z" fill="#ffd400" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M95 138 H138" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+    <path d="M70 196 H176" stroke="#000" stroke-width="9" stroke-linecap="round"/><path d="M70 196 H176" stroke="#e3181d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M176 196 V236" stroke="#000" stroke-width="9" stroke-linecap="round"/><path d="M176 196 V236" stroke="#ffd400" stroke-width="3"/>
+    <g><circle cx="46" cy="308" r="16" fill="#121214" stroke="#000" stroke-width="5"/><circle cx="46" cy="308" r="6" fill="#9aa0a6" stroke="#000" stroke-width="3"/></g>
+    <g><circle cx="136" cy="308" r="16" fill="#121214" stroke="#000" stroke-width="5"/><circle cx="136" cy="308" r="6" fill="#9aa0a6" stroke="#000" stroke-width="3"/></g>
+  </symbol>
+</svg>
 
 <header class="bar">
   <div class="wrap">
@@ -283,67 +391,98 @@
       <a href="#evaluation">Evaluation</a>
       <a href="#claims">Check our claims</a>
       <a href="#pricing">Pricing</a>
-      <a class="cta" href="#demo">Request a demo</a>
+      <a class="pill blue" href="flyer.html#print">Print the specs</a>
+      <a class="pill org" href="#demo">Request a demo</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <div class="hero">
+
+  <section class="band hero first">
     <div class="wrap">
       <div>
-        <div class="zone tag"><i aria-hidden="true"></i> Powered industrial truck operator trainer</div>
-        <h1>Get seat time <em>before</em> the real truck.</h1>
+        <p class="zone tag">Powered industrial truck operator trainer</p>
+        <h1 class="hd">Get seat time <span class="hl">before</span> the real truck!</h1>
         <p class="lede">LiftSim Pro takes a trainee through formal instruction, a pre-use inspection, a 3D simulator and a scored evaluation. It is built around OSHA 29 CFR 1910.178 for warehouse, distribution and convention move-in and tear-out work, and it gives your trainer a training record at the end.</p>
         <div class="actions">
           <a class="btn" href="#demo">Request a demo</a>
-          <a class="btn alt" href="#see-it">See the product</a>
+          <a class="btn b" href="flyer.html#print">Print the specs</a>
         </div>
         <p class="facts tag"><span>Runs offline</span><span>Nothing to install</span><span>Your data stays with you</span></p>
       </div>
 
-      <!-- PHOTO SLOT: drop a real photo of a forklift data plate at images/hero-data-plate.jpg (landscape, about 1600 x 1200). Until it exists, the drawn plate below shows instead. Crop out manufacturer names or logos. -->
-      <figure class="slot" id="heroSlot">
-        <div class="frame">
-          <img src="images/hero-data-plate.jpg" alt="Close-up photo of a forklift capacity data plate" onerror="this.closest('.slot').classList.add('empty')">
-          <div class="ph">
-            <dl class="plate" aria-label="Simulated truck data plate" style="margin:0">
-              <h2>Simulated truck data plate</h2>
-              <div class="row"><dt>Truck type</dt><dd>Sit-down counterbalance</dd></div>
-              <div class="row"><dt>Rated capacity</dt><dd>5,000 <small>LB</small> @ 24 <small>IN</small></dd></div>
-              <div class="row"><dt>Max lift height</dt><dd>15′ 7″</dd></div>
-              <div class="row"><dt>Speed limit in sim</dt><dd>5 <small>MPH</small></dd></div>
-              <div class="row"><dt>Pass mark</dt><dd>80 <small>/ 100</small></dd></div>
-            </dl>
+      <div class="lift">
+        <svg class="truck" viewBox="0 0 214 240" aria-hidden="true"><use href="#cb"/></svg>
+        <div class="mast" aria-hidden="true"></div>
+        <div class="load">
+          <div class="crate">
+            <i></i><i></i><i></i><i></i>
+            <span class="stencil t">This side up ↑ Handle with care</span>
+            <div class="label">
+              <!-- PHOTO SLOT: drop a real photo of a forklift data plate at images/hero-data-plate.jpg (landscape, about 1600 x 1200). Until it exists, the drawn plate shows instead. Crop out manufacturer names or logos. -->
+              <figure class="slot" id="heroSlot">
+                <div class="frame">
+                  <img src="images/hero-data-plate.jpg" alt="Close-up photo of a forklift capacity data plate" onerror="this.closest('.slot').classList.add('empty')">
+                  <div class="ph">
+                    <dl class="plate" aria-label="Simulated truck data plate">
+                      <h2>Simulated truck data plate</h2>
+                      <div class="row"><dt>Truck type</dt><dd>Sit-down counterbalance</dd></div>
+                      <div class="row"><dt>Rated capacity</dt><dd>5,000 <small>LB</small> @ 24 <small>IN</small></dd></div>
+                      <div class="row"><dt>Max lift height</dt><dd>15′ 7″</dd></div>
+                      <div class="row"><dt>Speed limit in sim</dt><dd>5 <small>MPH</small></dd></div>
+                      <div class="row"><dt>Pass mark</dt><dd>80 <small>/ 100</small></dd></div>
+                    </dl>
+                  </div>
+                </div>
+                <figcaption><b>Every truck has a data plate</b>Operators learn to read it and load to it before they touch a real truck. Lesson 4 covers it.</figcaption>
+              </figure>
+            </div>
+            <span class="stencil b">LiftSim Pro · 29 CFR 1910.178</span>
+            <span class="st r" style="right:-18px;top:-22px;--rot:5deg">Not an operator cert.<br>Employer certifies</span>
+            <span class="st b" style="left:-16px;bottom:34px;--rot:-7deg">Offline OK</span>
           </div>
+          <div class="pallet"></div>
+          <div class="forks"></div>
         </div>
-        <figcaption><b>Every truck has a data plate</b>LiftSim Pro teaches operators to read it and load to it before they ever touch a real truck. Lesson 4 covers capacity, load center and the data plate.</figcaption>
-      </figure>
+      </div>
     </div>
-  </div>
-  <div class="stripe" aria-hidden="true"></div>
+  </section>
 
-  <div class="glance" aria-label="LiftSim Pro at a glance">
+  <section class="band alt glance" aria-label="LiftSim Pro at a glance">
     <div class="wrap">
-      <div class="n"><b>12</b><span>Classroom lessons</span></div>
-      <div class="n"><b>20</b><span>Test questions</span></div>
-      <div class="n"><b>6</b><span>Skill courses</span></div>
-      <div class="n"><b>4</b><span>Truck types</span></div>
-      <div class="n"><b>80</b><span>Pass mark of 100</span></div>
+      <div class="head">
+        <p class="bubble">What's on the pallet?</p>
+      </div>
+      <div class="lift">
+        <svg class="truck" viewBox="0 0 214 240" aria-hidden="true"><use href="#cb"/></svg>
+        <div class="mast" aria-hidden="true"></div>
+        <div class="load">
+          <div class="cartons">
+            <div class="carton"><b>12</b><span>Classroom lessons</span></div>
+            <div class="carton"><b>20</b><span>Test questions</span></div>
+            <div class="carton"><b>6</b><span>Skill courses</span></div>
+            <div class="carton"><b>4</b><span>Truck types</span></div>
+            <div class="carton"><b>80</b><span>Pass mark of 100</span></div>
+          </div>
+          <div class="pallet"></div>
+          <div class="forks"></div>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <section id="see-it">
+  <section class="band seeit" id="see-it">
     <div class="wrap">
       <div class="head">
         <span class="tag">See the product</span>
-        <h2>These are screenshots of the real program.</h2>
-        <p>Nothing on this page is a mock-up. Every image below was captured from LiftSim Pro v1.1 running in a browser.</p>
+        <h2 class="hd">These are screenshots of the real program.</h2>
+        <p>Nothing on this page is a mock-up. Every program image below was captured from LiftSim Pro v1.1 running in a browser.</p>
       </div>
       <div class="gallery">
         <figure class="slot">
           <div class="frame"><img src="images/product-inspection.jpg" alt="LiftSim Pro 3D pre-use inspection of a counterbalance truck with a 16-item checklist" loading="lazy" onerror="this.closest('.slot').classList.add('empty')"><div class="ph"><span>SCREENSHOT · images/product-inspection.jpg</span></div></div>
-          <figcaption><b>3D pre-use inspection</b>Walk around the truck, check 16 items on the counterbalance (including the data plate and decals), and decide whether it can go in service. Defects are hidden, so trainees have to look.</figcaption>
+          <figcaption><b>3D pre-use inspection</b>Check 16 items on the counterbalance, including the data plate and decals, then decide if it can go in service. Defects are hidden, so trainees have to look.</figcaption>
         </figure>
         <figure class="slot">
           <div class="frame"><img src="images/product-simulator.jpg" alt="LiftSim Pro driving simulator with speed, fork height, tilt, load and stability readouts" loading="lazy" onerror="this.closest('.slot').classList.add('empty')"><div class="ph"><span>SCREENSHOT · images/product-simulator.jpg</span></div></div>
@@ -355,53 +494,82 @@
         </figure>
         <figure class="slot">
           <div class="frame"><img src="images/product-training-path.jpg" alt="LiftSim Pro training path with trainee details and truck selection" loading="lazy" onerror="this.closest('.slot').classList.add('empty')"><div class="ph"><span>SCREENSHOT · images/product-training-path.jpg</span></div></div>
-          <figcaption><b>One clear path</b>Pick the truck, follow the steps top to bottom.</figcaption>
+          <figcaption><b>One clear path</b>Pick the truck, then follow the steps top to bottom.</figcaption>
         </figure>
         <figure class="slot">
           <div class="frame"><img src="images/product-record.jpg" alt="LiftSim Pro operator training record with formal instruction and simulator results" loading="lazy" onerror="this.closest('.slot').classList.add('empty')"><div class="ph"><span>SCREENSHOT · images/product-record.jpg</span></div></div>
-          <figcaption><b>Training record</b>Copy it as text or straight into a spreadsheet.</figcaption>
+          <figcaption><b>Training record</b>Copy it as text, or copy it for a spreadsheet.</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <section class="compliance" id="osha">
+  <section class="band alt dotsw standard" id="osha">
     <div class="wrap">
       <div class="head">
         <span class="tag" style="color: var(--yellow)">Built to the standard</span>
-        <h2>It does the classroom and practice. <em>Your site</em> still certifies.</h2>
+        <h2 class="hd">It does the classroom and practice. <span class="hl">Your site</span> still certifies.</h2>
         <p>Operator training under 29 CFR 1910.178(l) has three parts: formal instruction, practical training, and an evaluation in the workplace. LiftSim Pro delivers the first, gives realistic practice for the second, and says so plainly. Your safety manager and your insurer will check, so we wrote it to hold up.</p>
       </div>
-      <div class="split">
-        <div>
-          <h3>LiftSim Pro provides</h3>
-          <ul>
-            <li>Formal instruction on the topics in 1910.178(l)(3)</li>
-            <li>Pre-use inspection practice, including the tag-out decision</li>
-            <li>Simulated practice on four truck types, before anyone sits on a real one</li>
-            <li>A scored evaluation and a training record</li>
-          </ul>
+      <div class="stack">
+        <div class="lift hi" style="--raise: 66px">
+          <svg class="truck" viewBox="0 0 214 240" aria-hidden="true"><use href="#cb"/></svg>
+          <div class="mast" aria-hidden="true"></div>
+          <div class="load">
+            <div class="crate">
+              <i></i><i></i><i></i><i></i>
+              <span class="stencil t">Contents: formal instruction</span>
+              <div class="label orange">
+                <h3>LiftSim Pro provides</h3>
+                <ul>
+                  <li>Formal instruction on the topics in 1910.178(l)(3)</li>
+                  <li>Pre-use inspection practice, including the tag-out decision</li>
+                  <li>Simulated practice on four truck types, before anyone sits on a real one</li>
+                  <li>A scored evaluation and a training record</li>
+                </ul>
+              </div>
+              <span class="stencil b">Fragile: bad habits</span>
+              <span class="st k" style="right:-14px;top:-18px;--rot:4deg">Delivered</span>
+            </div>
+            <div class="pallet"></div>
+            <div class="forks"></div>
+          </div>
         </div>
-        <div>
-          <h3>The employer still does</h3>
-          <ul>
-            <li>Hands-on training on the actual truck</li>
-            <li>Evaluation of each operator at the workplace</li>
-            <li>Certification of each operator</li>
-            <li>Refresher evaluation at least every three years, and when conditions call for it</li>
-          </ul>
-          <p class="cite tag">29 CFR 1910.178(l)(2), (l)(4), (l)(6)</p>
+
+        <div class="lift rev hi" style="--raise: 98px; --truckW: 190px">
+          <svg class="truck pick" viewBox="0 0 180 330" aria-hidden="true"><use href="#op"/></svg>
+          <div class="mast" aria-hidden="true"></div>
+          <div class="load">
+            <div class="crate">
+              <i></i><i></i><i></i><i></i>
+              <span class="stencil t">Contents: your site's job</span>
+              <div class="label dark">
+                <h3>The employer still does</h3>
+                <ul>
+                  <li>Hands-on training on the actual truck</li>
+                  <li>Evaluation of each operator at the workplace</li>
+                  <li>Certification of each operator</li>
+                  <li>Refresher evaluation at least every three years, and when conditions call for it</li>
+                </ul>
+                <p class="cite tag">29 CFR 1910.178(l)(2), (l)(4), (l)(6)</p>
+              </div>
+              <span class="stencil b">Employer signs for this crate</span>
+              <span class="st b" style="left:-16px;top:-20px;--rot:-6deg">Employer certifies</span>
+            </div>
+            <div class="pallet"></div>
+            <div class="forks"></div>
+          </div>
         </div>
       </div>
       <p class="note">LiftSim Pro is not an operator certification, and it is not approved, endorsed or certified by OSHA or any truck manufacturer. Simulator scores support your program. They do not replace your judgment, your site-specific training or the manufacturer's instructions.</p>
     </div>
   </section>
 
-  <section class="path" id="path">
+  <section class="band path" id="path">
     <div class="wrap">
       <div class="head">
         <span class="tag">The curriculum</span>
-        <h2>Seven steps. Twelve lessons.</h2>
+        <h2 class="hd">Seven steps. Twelve lessons.</h2>
         <p>Trainees work through the path in order. Progress saves as they go, and the final evaluation stays locked until the earlier steps are done. Trainers can override that lock.</p>
       </div>
       <div class="pathgrid">
@@ -415,7 +583,7 @@
           <li><div class="num" aria-hidden="true">7</div><div><h3>Training record</h3><p>Documents the formal instruction and simulator results for the employer's own evaluation and certification.</p></div></li>
         </ol>
         <aside class="lessons" aria-label="The twelve classroom lessons">
-          <h3>The 12 lessons</h3>
+          <h3>Packing list: 12 lessons</h3>
           <ol>
             <li>Your role, the rules, and this program</li>
             <li>Forklift vs. car: why trucks behave differently</li>
@@ -435,11 +603,11 @@
     </div>
   </section>
 
-  <section id="evaluation">
+  <section class="band alt dotsw evaluation" id="evaluation">
     <div class="wrap">
       <div class="head">
         <span class="tag">The final evaluation</span>
-        <h2>Scored out of 100. One critical error fails it.</h2>
+        <h2 class="hd">Scored out of 100. One critical error fails it.</h2>
         <p>The evaluation checks the habits that keep people from getting hurt, not only whether the trainee can steer. Pass at 80 with no critical errors.</p>
       </div>
       <div class="score">
@@ -451,57 +619,76 @@
         <div class="scale" aria-hidden="true"><span>0</span><span>100</span></div>
       </div>
       <div class="evalgrid">
-        <div class="stop">
-          <h3>Automatic fail</h3>
-          <ul>
-            <li>Contact with a pedestrian</li>
-            <li>Tip-over</li>
-            <li>Overload</li>
-            <li>Dropped load</li>
-            <li>Putting a defective truck in service</li>
-            <li>Traveling without the seat belt or lanyard</li>
-            <li>Entering a trailer that is not restrained</li>
-            <li>A major impact</li>
-          </ul>
+        <div class="lift" style="--raise: 98px; --truckW: 170px">
+          <svg class="truck pick" viewBox="0 0 180 330" aria-hidden="true"><use href="#op"/></svg>
+          <div class="mast" aria-hidden="true"></div>
+          <div class="load">
+            <div class="crate">
+              <i></i><i></i><i></i><i></i>
+              <span class="stencil t">Danger: critical errors</span>
+              <div class="label dark">
+                <h3 style="color: var(--yellow)">Automatic fail</h3>
+                <ul>
+                  <li>Contact with a pedestrian</li>
+                  <li>Tip-over</li>
+                  <li>Overload</li>
+                  <li>Dropped load</li>
+                  <li>Putting a defective truck in service</li>
+                  <li>Traveling without the seat belt or lanyard</li>
+                  <li>Entering a trailer that is not restrained</li>
+                  <li>A major impact</li>
+                </ul>
+              </div>
+              <span class="stencil b">Do not drop</span>
+              <span class="st r" style="right:-16px;top:-20px;--rot:6deg">Fragile</span>
+            </div>
+            <div class="pallet"></div>
+            <div class="forks"></div>
+          </div>
         </div>
-        <div>
-          <p class="tag" style="margin-bottom:10px">Obstacle course: loads, racks, the show floor, pedestrians, the dock and shutdown</p>
-          <p class="evalnote">The course is built for the truck the trainee selected. Live readouts show speed, fork height, tilt, side shift, load against allowed weight, and stability. Keyboard and mouse work best, and touch screens and USB or Bluetooth game controllers also work.</p>
+        <div class="evaltxt">
+          <p class="bubble">One critical error fails the run!</p>
+          <p>The obstacle course covers loads, racks, the show floor, pedestrians, the dock and shutdown, and it is built for the truck the trainee selected. Live readouts show speed, fork height, tilt, side shift, load against allowed weight, and stability. Keyboard and mouse work best, and touch screens and USB or Bluetooth game controllers also work.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="claims">
+  <section class="band claims" id="claims">
     <div class="wrap">
       <div class="head">
         <span class="tag">Check our claims</span>
-        <h2>Don't take our word for it. Check the product.</h2>
+        <h2 class="hd">Don't take our word for it. Check the product.</h2>
         <p>Every number on this page comes from LiftSim Pro itself. Run the demo and look each one up yourself. If we ever publish something the product doesn't do, we want to hear about it.</p>
       </div>
-      <div class="tablewrap">
-        <table>
-          <thead><tr><th>What this page says</th><th>Where to see it in the program</th></tr></thead>
-          <tbody>
-            <tr><td>12 classroom lessons</td><td>Step 1, Classroom. The lesson list on the left shows all twelve.</td></tr>
-            <tr><td>20-question test, pass at 80%</td><td>Step 2, Knowledge test. The header reads "20 questions · pass at 80%".</td></tr>
-            <tr><td>A 3D walk-around with 16 checkpoints on the counterbalance</td><td>Step 3, Pre-use inspection. The panel reads "0 of 16 items checked".</td></tr>
-            <tr><td>Six skill courses per truck</td><td>Step 5, Skill courses. The path shows "0 of 6 completed on this truck".</td></tr>
-            <tr><td>Evaluation scored 15 for inspection plus 85 for the course, pass at 80, with automatic-fail errors</td><td>Step 6, Final evaluation, and the Simulator final evaluation screen.</td></tr>
-            <tr><td>Four truck types</td><td>Home screen: counterbalance (Class IV/V), reach truck (Class II), order picker (Class II) and pallet truck (Class III).</td></tr>
-            <tr><td>The employer still certifies operators</td><td>Lesson 1, the training record, and License Agreement section 4. <span class="tag">29 CFR 1910.178(l)</span></td></tr>
-            <tr><td>Training records stay on your computer</td><td>License Agreement section 5. LiftSim Pro does not receive them.</td></tr>
-          </tbody>
-        </table>
+      <div class="manifest">
+        <div class="top">Shipping manifest <small>Claim → where to find it</small></div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>What this page says</th><th>Where to see it in the program</th></tr></thead>
+            <tbody>
+              <tr><td>12 classroom lessons</td><td>Step 1, Classroom. The lesson list on the left shows all twelve.</td></tr>
+              <tr><td>20-question test, pass at 80%</td><td>Step 2, Knowledge test. The header reads "20 questions · pass at 80%".</td></tr>
+              <tr><td>A 3D walk-around with 16 checkpoints on the counterbalance</td><td>Step 3, Pre-use inspection. The panel reads "0 of 16 items checked".</td></tr>
+              <tr><td>Six skill courses per truck</td><td>Step 5, Skill courses. The path shows "0 of 6 completed on this truck".</td></tr>
+              <tr><td>Evaluation scored 15 for inspection plus 85 for the course, pass at 80, with automatic-fail errors</td><td>Step 6, Final evaluation, and the Simulator final evaluation screen.</td></tr>
+              <tr><td>Four truck types</td><td>Home screen: counterbalance (Class IV/V), reach truck (Class II), order picker (Class II) and pallet truck (Class III).</td></tr>
+              <tr><td>The employer still certifies operators</td><td>Lesson 1, the training record, and License Agreement section 4. <span class="tag">29 CFR 1910.178(l)</span></td></tr>
+              <tr><td>Training records stay on your computer</td><td>License Agreement section 5. LiftSim Pro does not receive them.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="stamp" aria-hidden="true">Checked</div>
       </div>
       <p class="verified"><span class="tag seal">Last checked</span><span>December 25, 2026, against LiftSim Pro v1.1, with an automated browser test of activation, the counts above and record copying.</span></p>
     </div>
   </section>
 
-  <section class="about">
+  <section class="band alt about">
     <div class="wrap">
       <!-- PHOTO SLOT: images/about-brittany.jpg, portrait about 1000 x 1250. A working photo (on the floor, at a truck, in a vest) builds more trust than a studio headshot. -->
       <figure class="slot">
+        <span class="tape" aria-hidden="true"></span>
         <div class="frame">
           <img src="images/about-brittany.jpg" alt="Brittany Halfpenny, author of LiftSim Pro" loading="lazy" onerror="this.closest('.slot').classList.add('empty')">
           <div class="ph"><span>PHOTO · images/about-brittany.jpg<br>portrait, about 1000 × 1250</span></div>
@@ -510,7 +697,7 @@
       </figure>
       <div>
         <span class="tag" style="color: var(--orange)">Who made it</span>
-        <h2 style="margin-top:14px">Written by someone who has <em>worked the floor.</em></h2>
+        <h2 class="hd" style="margin-top:14px">Written by someone who has <span class="hl">worked the floor.</span></h2>
         <p>Brittany Halfpenny worked for the Teamsters and is a certified forklift operator. She wrote LiftSim Pro because trainees should arrive at the real truck already knowing the controls, the inspection and the rules, and because work like convention move-in and tear-out deserves the same care as a warehouse aisle.</p>
         <!-- Add a line to this list only when it is true and can be shown on request: certificate, card, or letter. -->
         <ul class="creds">
@@ -522,11 +709,11 @@
     </div>
   </section>
 
-  <section id="who">
+  <section class="band who" id="who">
     <div class="wrap">
       <div class="head">
         <span class="tag">Who it's for</span>
-        <h2>Training that fits how you hire and onboard.</h2>
+        <h2 class="hd">Training that fits how you hire and onboard.</h2>
       </div>
       <div class="cards">
         <article class="card"><span class="tag">Staffing &amp; placement</span><h3>Agencies</h3><p>Get candidates through the formal instruction and simulated practice before they report to a client site, and send the site a training record with them.</p></article>
@@ -543,23 +730,23 @@
     </div>
   </section>
 
-  <section class="practical">
+  <section class="band alt practical">
     <div class="wrap pgrid">
       <div>
         <div class="head">
           <span class="tag">Practical details</span>
-          <h2>Nothing to install. Nothing to host.</h2>
+          <h2 class="hd">Nothing to install. Nothing to host.</h2>
         </div>
         <div class="specs">
           <div class="spec"><h3>Runs offline</h3><p>One file that opens in Chrome, Edge, Safari or Firefox. No internet connection and no servers.</p></div>
           <div class="spec"><h3>Records you can copy</h3><p>Copy a trainee's record as text for an email or HR file, or copy it for a spreadsheet and paste it straight into Excel or Google Sheets.</p></div>
           <div class="spec"><h3>Your data stays with you</h3><p>Progress and records are saved in the browser on the trainee's computer. LiftSim Pro does not receive them. Use the same computer and browser for a trainee's whole course and copy the record out when they finish, because clearing browser data erases saved progress.</p></div>
           <div class="spec"><h3>Works on what you have</h3><p>Windows 10 or later, macOS 12 or later, ChromeOS and recent tablets. Any browser with WebGL.</p></div>
-          <div class="spec"><h3>Licensed to your organization</h3><p>Each license is issued to one company or person, for internal operator training at its own locations, for the number of trainees or devices on your purchase record. The key is cryptographically signed to the license holder's name.</p></div>
+          <div class="spec"><h3>Licensed to your organization</h3><p>Each license is issued to one company or person, for internal operator training at its own locations, for the number of trainees or devices on your purchase record. It lasts one year from purchase. The key is cryptographically signed to the license holder's name.</p></div>
         </div>
       </div>
       <div>
-        <figure class="slot">
+        <figure class="slot panel">
           <div class="frame"><img src="images/product-record.jpg" alt="LiftSim Pro training record" loading="lazy" onerror="this.closest('.slot').classList.add('empty')"><div class="ph"><span>SCREENSHOT · images/product-record.jpg</span></div></div>
           <figcaption><b>The training record</b>Formal instruction, simulated exercises and final evaluation in one document, with a section for the employer's workplace evaluation.</figcaption>
         </figure>
@@ -573,30 +760,39 @@
     </div>
   </section>
 
-  <section class="pricing" id="pricing">
+  <section class="band pricing" id="pricing">
     <div class="wrap">
       <div class="head">
         <span class="tag">Pricing</span>
-        <h2>One license per organization.</h2>
+        <h2 class="hd">One license per organization.</h2>
         <p>Each pack covers 10 trainees or devices for one year from purchase. Need more? Buy more than one pack. After payment you get a license key to activate LiftSim Pro, and the License Agreement is shown when you activate.</p>
       </div>
-      <div class="plans" id="plans" aria-live="polite">
-        <div class="plan soon">
-          <span class="seats">Pricing</span>
-          <h3>Talk to us first</h3>
-          <p>Online checkout appears here as soon as it is connected. Until then, request a demo and we will quote your site and seat count. Licenses are sold in packs of 10 trainees or devices for one year.</p>
-          <a class="btn" href="#demo">Request a quote</a>
+      <div class="lift rev" style="--raise: 66px">
+        <svg class="truck" viewBox="0 0 214 240" aria-hidden="true"><use href="#cb"/></svg>
+        <div class="mast" aria-hidden="true"></div>
+        <div class="load">
+          <div class="crate">
+            <i></i><i></i><i></i><i></i>
+            <span class="stencil t">Ship to: your safety manager</span>
+            <div class="label">
+              <div class="planbox" id="plans" aria-live="polite"></div>
+              <p class="tag" id="planMsg" style="margin-top:14px" role="status"></p>
+            </div>
+            <span class="stencil b">Handle with care</span>
+            <div class="burst" style="right:-34px;top:-64px;transform:rotate(8deg)">10 seats<br>1 year</div>
+          </div>
+          <div class="pallet"></div>
+          <div class="forks"></div>
         </div>
       </div>
-      <p class="tag" id="planMsg" style="margin-top:18px" role="status"></p>
     </div>
   </section>
 
-  <section class="demo" id="demo">
+  <section class="band alt demo" id="demo">
     <div class="wrap two">
       <div class="head">
         <span class="tag">Request a demo</span>
-        <h2>See it on your computer.</h2>
+        <h2 class="hd">See it on your computer.</h2>
         <p>Tell us about your site and how many operators you train. We will set up a walk-through and talk about licensing by site and seat count. Ask about a pilot if you want to try it with a few trainees first.</p>
         <p class="tag" id="contactLine">LiftSim Pro · Boulder City, Nevada</p>
       </div>
@@ -628,25 +824,25 @@
         <button class="btn" type="submit">Prepare my request</button>
       </form>
     </div>
-    <div class="wrap" style="margin-top: 28px;">
+    <div class="wrap">
       <div class="out" id="out" aria-live="polite">
         <h3>Your request is ready</h3>
         <p id="outHow"></p>
         <pre id="outText"></pre>
         <div class="row">
-          <button class="btn" type="button" id="copyBtn">Copy request</button>
-          <a class="btn alt" id="mailBtn" href="#" hidden>Open in email</a>
+          <button class="btn y" type="button" id="copyBtn">Copy request</button>
+          <a class="btn w" id="mailBtn" href="#" hidden>Open in email</a>
           <span class="tag" id="copyMsg" role="status"></span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="faq" id="faq">
+  <section class="band faq" id="faq">
     <div class="wrap">
       <div class="head">
         <span class="tag">Questions</span>
-        <h2>Straight answers.</h2>
+        <h2 class="hd">Straight answers.</h2>
       </div>
       <details open><summary>Does LiftSim Pro certify operators?</summary><p>No. It delivers formal instruction and simulated practice. Under 29 CFR 1910.178(l), the employer provides hands-on training on the actual truck, evaluates each operator at the workplace, and certifies the operator. The training record is there to support that process.</p></details>
       <details><summary>Is it OSHA approved?</summary><p>OSHA does not approve or endorse training software, and we do not claim it does. LiftSim Pro is built around the topics and duties in the 1910.178 standard and is not affiliated with OSHA or any truck manufacturer.</p></details>
@@ -654,13 +850,14 @@
       <details><summary>Do trainees need internet access?</summary><p>No. The program works offline. With a connection it loads nicer fonts, and that is the only difference.</p></details>
       <details><summary>Where are training records kept, and can I copy them?</summary><p>In the browser on the computer the trainee used, and nowhere else. We never receive them. On the training record screen, choose Copy record as text for an email or HR file, or Copy for spreadsheet to paste into Excel or Google Sheets. Copy the record out when the trainee finishes, because clearing browser data erases saved progress.</p></details>
       <details><summary>How is it licensed, and can someone copy the key?</summary><p>Each license is non-transferable and is issued to one organization or person, for internal operator training at its own locations, for the number of trainees or devices on the purchase record. It lasts one year from purchase, and a new key renews it. The key is signed to the license holder's name, so a key made for one company does not activate under another name. Sharing the software or the key is not allowed under the License Agreement.</p></details>
+      <details><summary>Can I print the specs for my safety manager?</summary><p>Yes. Use the Print the specs button to open a one-page flyer with the prices, what is in the box, system requirements and the OSHA responsibilities, ready to print or save as a PDF.</p></details>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p><strong>LiftSim Pro™</strong> · Powered industrial truck operator trainer · Boulder City, Nevada</p>
+    <p><strong>LiftSim Pro™</strong> · Powered industrial truck operator trainer · Boulder City, Nevada · <a href="flyer.html#print">Print the specs</a></p>
     <p>© 2026 Brittany Halfpenny. All rights reserved. LiftSim Pro™ is a trademark of Brittany Halfpenny. Not affiliated with or endorsed by OSHA or any truck manufacturer. LiftSim Pro does not by itself certify any operator.</p>
   </div>
 </footer>
@@ -670,6 +867,9 @@
   // the form prepares the request text for the visitor to copy and shows no "Open in email" button.
   const CONTACT_EMAIL = "Half_pintz@icloud.com";
   const CONTACT_PHONE = "";
+  // One pack = 10 trainees or devices for one year. Stripe is the source of truth for what is charged;
+  // if /api/plans answers, its amount replaces this one. flyer.html uses the same figure.
+  const PRICE_PER_PACK_USD = 990;
 
   const $ = id => document.getElementById(id);
   const form = $("demoForm"), out = $("out"), err = $("formErr");
@@ -719,41 +919,54 @@
     }
   });
 
-  // Pricing: plans and prices come from Stripe through /api/plans. If the API is not there
-  // (for example when previewing this page as a file), the "Talk to us first" card stays.
+  // Pricing card. Starts with the list price and a "Request a quote" button. If the checkout API
+  // answers (the deployed site), the price comes from Stripe and the button becomes "Buy".
+  const plan = { id: "annual-10", name: "10-seat annual license", seats: 10, termYears: 1, amount: PRICE_PER_PACK_USD * 100, currency: "usd" };
+  let checkoutLive = false;
+  const money = (amt, cur) => new Intl.NumberFormat("en-US", { style: "currency", currency: cur.toUpperCase(), maximumFractionDigits: 0 }).format(amt / 100);
+  const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+
+  function renderPlan() {
+    const box = $("plans"); box.textContent = "";
+    box.append(el("span", "seats", plan.seats + " trainees or devices per pack"), el("h3", "", plan.name));
+    const price = el("div", "price", money(plan.amount, plan.currency)); price.append(el("small", "", " / pack / " + plan.termYears + " yr"));
+    const inc = el("ul", "includes");
+    ["The LiftSim Pro program, one file, runs offline", "License Agreement and README setup guide", "Your signed license key", "Training records you can copy as text or for a spreadsheet"].forEach(t => inc.append(el("li", "", t)));
+    const ql = el("label", "", "Number of packs");
+    const qs = el("select"); qs.id = "qty-" + plan.id; qs.setAttribute("aria-label", "Number of 10-seat packs");
+    for (let i = 1; i <= 10; i++) { const o = el("option", "", i + " pack" + (i > 1 ? "s" : "") + " · " + (i * plan.seats) + " seats · " + money(plan.amount * i, plan.currency)); o.value = i; qs.append(o); }
+    ql.append(qs);
+    const actions = el("div", "actions");
+    if (checkoutLive) {
+      const b = el("button", "btn r", "Buy now"); b.type = "button";
+      b.addEventListener("click", async () => {
+        b.disabled = true; $("planMsg").textContent = "Opening secure checkout…";
+        try {
+          const c = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: plan.id, quantity: Number(qs.value) }) });
+          const j = await c.json();
+          if (j.url) { location.href = j.url; return; }
+          $("planMsg").textContent = j.error || "Checkout could not start. Please request a quote instead.";
+        } catch (_) { $("planMsg").textContent = "Checkout could not start. Please request a quote instead."; }
+        b.disabled = false;
+      });
+      actions.append(b);
+    } else {
+      const a = el("a", "btn r", "Request a quote"); a.href = "#demo"; actions.append(a);
+    }
+    const pr = el("a", "btn b", "Print the specs"); pr.href = "flyer.html#print"; actions.append(pr);
+    box.append(price, inc, ql, actions);
+  }
+  renderPlan();
   (async () => {
     try {
       const r = await fetch("/api/plans");
       if (!r.ok) return;
       const data = await r.json();
-      if (!data.plans || !data.plans.length) return;
-      const money = (amt, cur) => new Intl.NumberFormat(undefined, { style: "currency", currency: cur.toUpperCase(), maximumFractionDigits: 0 }).format(amt / 100);
-      const box = $("plans"); box.textContent = "";
-      data.plans.forEach(p => {
-        const d = document.createElement("div"); d.className = "plan";
-        const seats = document.createElement("span"); seats.className = "seats"; seats.textContent = p.seats + " trainees or devices per pack";
-        const h = document.createElement("h3"); h.textContent = p.name;
-        const price = document.createElement("div"); price.className = "price"; price.textContent = money(p.amount, p.currency);
-        const small = document.createElement("small"); small.textContent = p.termYears ? " / pack / " + p.termYears + " yr" : " / pack"; price.appendChild(small);
-        const blurb = document.createElement("p"); blurb.textContent = p.blurb || "";
-        const ql = document.createElement("label"); ql.textContent = "Number of packs";
-        const qs = document.createElement("select"); qs.id = "qty-" + p.id; qs.setAttribute("aria-label", "Number of 10-seat packs");
-        for (let i = 1; i <= 10; i++) { const o = document.createElement("option"); o.value = i; o.textContent = i + " pack" + (i > 1 ? "s" : "") + " · " + (i * p.seats) + " seats · " + money(p.amount * i, p.currency); qs.appendChild(o); }
-        ql.appendChild(qs);
-        const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "Buy " + p.name;
-        b.addEventListener("click", async () => {
-          b.disabled = true; $("planMsg").textContent = "Opening secure checkout…";
-          try {
-            const c = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: p.id, quantity: Number(qs.value) }) });
-            const j = await c.json();
-            if (j.url) { location.href = j.url; return; }
-            $("planMsg").textContent = j.error || "Checkout could not start. Please request a demo instead.";
-          } catch (_) { $("planMsg").textContent = "Checkout could not start. Please request a demo instead."; }
-          b.disabled = false;
-        });
-        d.append(seats, h, price, blurb, ql, b); box.appendChild(d);
-      });
-    } catch (_) { /* keep the fallback card */ }
+      const p = data.plans && data.plans.find(x => x.id === plan.id);
+      if (!p) return;
+      Object.assign(plan, { name: p.name, seats: p.seats, termYears: p.termYears || plan.termYears, amount: p.amount, currency: p.currency });
+      checkoutLive = true; renderPlan();
+    } catch (_) { /* keep list price and the quote button */ }
   })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

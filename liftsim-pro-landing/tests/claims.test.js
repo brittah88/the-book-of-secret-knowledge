@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const pages = { 'index.html': fs.readFileSync(path.join(root, 'index.html'), 'utf8'), 'sales-sheet.html': fs.readFileSync(path.join(root, 'sales-sheet.html'), 'utf8') };
+const pages = { 'flyer.html': fs.readFileSync(path.join(root, 'flyer.html'), 'utf8'), 'index.html': fs.readFileSync(path.join(root, 'index.html'), 'utf8'), 'sales-sheet.html': fs.readFileSync(path.join(root, 'sales-sheet.html'), 'utf8') };
 const text = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
 // Verified against the running product by tests/e2e-app.js
