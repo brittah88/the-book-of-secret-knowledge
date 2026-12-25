@@ -1,8 +1,13 @@
 {
-  "_note": "EXAMPLE PLANS. Replace names, seat counts and term with your real offer. Prices are NOT stored here: create one Stripe Price per plan and put its ID in the environment variable named by priceEnv. termYears null means the license does not expire; a number makes the key expire that many years after purchase.",
+  "_note": "One plan: a pack of 10 trainees or devices, valid one year from purchase. Buyers can purchase several packs at checkout; the license seats equal 10 times the quantity. Prices are NOT stored here: create one Stripe Price for this plan and put its ID in PRICE_ID_ANNUAL_10.",
   "plans": [
-    { "id": "starter", "name": "Starter", "seats": 10, "termYears": null, "priceEnv": "PRICE_ID_STARTER", "blurb": "For a small crew or a pilot group." },
-    { "id": "site", "name": "Site", "seats": 50, "termYears": null, "priceEnv": "PRICE_ID_SITE", "blurb": "For one warehouse, show-services shop or agency office." },
-    { "id": "organization", "name": "Organization", "seats": 250, "termYears": null, "priceEnv": "PRICE_ID_ORGANIZATION", "blurb": "For multi-site operators and large agencies." }
+    {
+      "id": "annual-10",
+      "name": "10-seat annual license",
+      "seats": 10,
+      "termYears": 1,
+      "priceEnv": "PRICE_ID_ANNUAL_10",
+      "blurb": "10 trainees or devices for one year. Buy more than one pack for larger teams."
+    }
   ]
 }

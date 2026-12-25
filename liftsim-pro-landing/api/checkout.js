@@ -10,12 +10,13 @@ module.exports = async (req, res) => {
     const plan = findPlan(body.plan);
     const priceId = plan && process.env[plan.priceEnv];
     if (!plan || !priceId) return res.status(400).json({ error: 'Unknown plan.' });
+    const qty = Math.min(50, Math.max(1, Math.floor(Number(body.quantity)) || 1));
     const site = (process.env.SITE_URL || '').replace(/\/$/, '');
     if (!site) return res.status(500).json({ error: 'SITE_URL is not set.' });
 
     const session = await stripe.post('checkout/sessions', {
       mode: 'payment',
-      line_items: [{ price: priceId, quantity: 1 }],
+      line_items: [{ price: priceId, quantity: qty }],
       custom_fields: [{
         key: 'license_holder',
         label: { type: 'custom', custom: 'License holder (company or person)' },
@@ -26,7 +27,7 @@ module.exports = async (req, res) => {
       billing_address_collection: 'required',
       tax_id_collection: { enabled: true },
       allow_promotion_codes: true,
-      metadata: { plan: plan.id },
+      metadata: { plan: plan.id, qty: String(qty) },
       success_url: site + '/success.html?session_id={CHECKOUT_SESSION_ID}',
       cancel_url: site + '/#pricing',
     });

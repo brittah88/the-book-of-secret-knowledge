@@ -578,13 +578,13 @@
       <div class="head">
         <span class="tag">Pricing</span>
         <h2>One license per organization.</h2>
-        <p>Pick the number of trainees or devices you need. After payment you get a license key to activate LiftSim Pro, and the License Agreement is shown when you activate.</p>
+        <p>Each pack covers 10 trainees or devices for one year from purchase. Need more? Buy more than one pack. After payment you get a license key to activate LiftSim Pro, and the License Agreement is shown when you activate.</p>
       </div>
       <div class="plans" id="plans" aria-live="polite">
         <div class="plan soon">
           <span class="seats">Pricing</span>
           <h3>Talk to us first</h3>
-          <p>Online checkout appears here as soon as it is connected. Until then, request a demo and we will quote your site, your seat count and any pilot.</p>
+          <p>Online checkout appears here as soon as it is connected. Until then, request a demo and we will quote your site and seat count. Licenses are sold in packs of 10 trainees or devices for one year.</p>
           <a class="btn" href="#demo">Request a quote</a>
         </div>
       </div>
@@ -653,7 +653,7 @@
       <details><summary>Which trucks are included?</summary><p>Counterbalance, reach truck, order picker and pallet truck. The default is a sit-down counterbalance rated at 5,000 lb at 24 in with a maximum lift of 15′ 7″.</p></details>
       <details><summary>Do trainees need internet access?</summary><p>No. The program works offline. With a connection it loads nicer fonts, and that is the only difference.</p></details>
       <details><summary>Where are training records kept, and can I copy them?</summary><p>In the browser on the computer the trainee used, and nowhere else. We never receive them. On the training record screen, choose Copy record as text for an email or HR file, or Copy for spreadsheet to paste into Excel or Google Sheets. Copy the record out when the trainee finishes, because clearing browser data erases saved progress.</p></details>
-      <details><summary>How is it licensed, and can someone copy the key?</summary><p>Each license is non-transferable and is issued to one organization or person, for internal operator training at its own locations, for the number of trainees or devices on the purchase record. The key is signed to the license holder's name, so a key made for one company does not activate under another name. Sharing the software or the key is not allowed under the License Agreement.</p></details>
+      <details><summary>How is it licensed, and can someone copy the key?</summary><p>Each license is non-transferable and is issued to one organization or person, for internal operator training at its own locations, for the number of trainees or devices on the purchase record. It lasts one year from purchase, and a new key renews it. The key is signed to the license holder's name, so a key made for one company does not activate under another name. Sharing the software or the key is not allowed under the License Agreement.</p></details>
     </div>
   </section>
 </main>
@@ -668,7 +668,7 @@
 <script>
   // Set these to the contact details that should receive demo requests. While CONTACT_EMAIL is empty,
   // the form prepares the request text for the visitor to copy and shows no "Open in email" button.
-  const CONTACT_EMAIL = "";
+  const CONTACT_EMAIL = "Half_pintz@icloud.com";
   const CONTACT_PHONE = "";
 
   const $ = id => document.getElementById(id);
@@ -731,23 +731,27 @@
       const box = $("plans"); box.textContent = "";
       data.plans.forEach(p => {
         const d = document.createElement("div"); d.className = "plan";
-        const seats = document.createElement("span"); seats.className = "seats"; seats.textContent = "Up to " + p.seats + " trainees or devices";
+        const seats = document.createElement("span"); seats.className = "seats"; seats.textContent = p.seats + " trainees or devices per pack";
         const h = document.createElement("h3"); h.textContent = p.name;
         const price = document.createElement("div"); price.className = "price"; price.textContent = money(p.amount, p.currency);
-        const small = document.createElement("small"); small.textContent = p.termYears ? " / " + p.termYears + " yr" : " one-time"; price.appendChild(small);
+        const small = document.createElement("small"); small.textContent = p.termYears ? " / pack / " + p.termYears + " yr" : " / pack"; price.appendChild(small);
         const blurb = document.createElement("p"); blurb.textContent = p.blurb || "";
+        const ql = document.createElement("label"); ql.textContent = "Number of packs";
+        const qs = document.createElement("select"); qs.id = "qty-" + p.id; qs.setAttribute("aria-label", "Number of 10-seat packs");
+        for (let i = 1; i <= 10; i++) { const o = document.createElement("option"); o.value = i; o.textContent = i + " pack" + (i > 1 ? "s" : "") + " · " + (i * p.seats) + " seats · " + money(p.amount * i, p.currency); qs.appendChild(o); }
+        ql.appendChild(qs);
         const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "Buy " + p.name;
         b.addEventListener("click", async () => {
           b.disabled = true; $("planMsg").textContent = "Opening secure checkout…";
           try {
-            const c = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: p.id }) });
+            const c = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: p.id, quantity: Number(qs.value) }) });
             const j = await c.json();
             if (j.url) { location.href = j.url; return; }
             $("planMsg").textContent = j.error || "Checkout could not start. Please request a demo instead.";
           } catch (_) { $("planMsg").textContent = "Checkout could not start. Please request a demo instead."; }
           b.disabled = false;
         });
-        d.append(seats, h, price, blurb, b); box.appendChild(d);
+        d.append(seats, h, price, blurb, ql, b); box.appendChild(d);
       });
     } catch (_) { /* keep the fallback card */ }
   })();

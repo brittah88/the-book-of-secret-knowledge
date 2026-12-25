@@ -35,11 +35,12 @@ test('license API: paid live session issues a key that verifies; unpaid and test
   process.env.STRIPE_SECRET_KEY = 'sk_test_x';
   process.env.LICENSE_PRIVATE_KEY_B64 = privateKey.export({ type: 'pkcs8', format: 'der' }).toString('base64');
   const handler = require('../api/license');
-  const session = (o) => ({ id: 'cs_live_abc123', created: now, livemode: true, payment_status: 'paid', metadata: { plan: 'site' }, custom_fields: [{ key: 'license_holder', text: { value: ' Desert Expo Services LLC ' } }], ...o });
+  const session = (o) => ({ id: 'cs_live_abc123', created: now, livemode: true, payment_status: 'paid', metadata: { plan: 'annual-10', qty: '3' }, custom_fields: [{ key: 'license_holder', text: { value: ' Desert Expo Services LLC ' } }], ...o });
   const run = async (s, id = 'cs_live_abc123') => { global.fetch = async () => ({ ok: true, json: async () => s }); const r = res(); await handler({ query: { session_id: id } }, r); return r; };
 
   const ok = await run(session());
-  assert.equal(ok.c, 200); assert.equal(ok.b.seats, 50);
+  assert.equal(ok.c, 200); assert.equal(ok.b.seats, 30);
+  assert.equal(L.verifyLicense(ok.b.key, 'Desert Expo Services LLC', pub).payload.expires, now + 365 * 86400, 'expires one year after purchase');
   assert.ok(L.verifyLicense(ok.b.key, 'Desert Expo Services LLC', pub).ok);
   assert.equal((await run(session())).b.key, ok.b.key, 'same order gives the same key');
   assert.equal((await run(session({ payment_status: 'unpaid' }))).c, 402);
@@ -48,13 +49,15 @@ test('license API: paid live session issues a key that verifies; unpaid and test
   assert.equal((await run(session({ metadata: { plan: 'bogus' } }))).c, 422);
 });
 test('checkout API builds a Stripe session for a known plan only', async () => {
-  process.env.STRIPE_SECRET_KEY = 'sk_test_x'; process.env.SITE_URL = 'https://example.test/'; process.env.PRICE_ID_SITE = 'price_123';
+  process.env.STRIPE_SECRET_KEY = 'sk_test_x'; process.env.SITE_URL = 'https://example.test/'; process.env.PRICE_ID_ANNUAL_10 = 'price_123';
   const handler = require('../api/checkout');
   let sent;
   global.fetch = async (url, init) => { sent = new URLSearchParams(init.body); return { ok: true, json: async () => ({ url: 'https://checkout.stripe.com/c/pay/xyz' }) }; };
-  const r = res(); await handler({ method: 'POST', body: { plan: 'site' } }, r);
+  const r = res(); await handler({ method: 'POST', body: { plan: 'annual-10', quantity: 3 } }, r);
   assert.equal(r.b.url, 'https://checkout.stripe.com/c/pay/xyz');
   assert.equal(sent.get('line_items[0][price]'), 'price_123');
+  assert.equal(sent.get('line_items[0][quantity]'), '3');
+  assert.equal(sent.get('metadata[qty]'), '3');
   assert.equal(sent.get('custom_fields[0][key]'), 'license_holder');
   assert.equal(sent.get('success_url'), 'https://example.test/success.html?session_id={CHECKOUT_SESSION_ID}');
   const bad = res(); await handler({ method: 'POST', body: { plan: 'nope' } }, bad); assert.equal(bad.c, 400);

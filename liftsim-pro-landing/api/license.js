@@ -20,10 +20,12 @@ module.exports = async (req, res) => {
     if (!plan || !name) return res.status(422).json({ error: 'This order is missing its plan or license holder name. Contact support.' });
     if (!process.env.LICENSE_PRIVATE_KEY_B64) return res.status(500).json({ error: 'Licensing is not configured.' });
 
+    const qty = Math.min(50, Math.max(1, parseInt(s.metadata && s.metadata.qty, 10) || 1));
+    const seats = plan.seats == null ? null : plan.seats * qty;
     const issued = s.created;
     const expires = test ? issued + 7 * 86400 : plan.termYears ? issued + Math.round(plan.termYears * 365 * 86400) : null;
-    const key = signLicense({ id: licenseId(s.id), name, seats: plan.seats, issued, expires, test }, loadPrivateKey(process.env.LICENSE_PRIVATE_KEY_B64));
-    res.status(200).json({ name: name.trim(), seats: plan.seats, plan: plan.name, expires, test, key });
+    const key = signLicense({ id: licenseId(s.id), name, seats, issued, expires, test }, loadPrivateKey(process.env.LICENSE_PRIVATE_KEY_B64));
+    res.status(200).json({ name: name.trim(), seats, plan: plan.name, expires, test, key });
   } catch (e) {
     res.status(e.status === 404 ? 404 : 500).json({ error: 'We could not load this license. Contact support with your receipt.' });
   }
