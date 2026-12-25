@@ -1,0 +1,8 @@
+{
+  "name": "liftsim-pro-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "LiftSim Pro marketing site, Stripe checkout and signed-license issuing",
+  "scripts": { "test": "node --test tests/*.test.js" },
+  "devDependencies": { "tweetnacl": "1.0.3" }
+}

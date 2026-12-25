@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LiftSim Pro sales sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Saira+Condensed:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* One US Letter page. Same palette as the website: safety orange, yellow, red, black. */
+  @page { size: Letter; margin: 0; }
+  :root { --ink:#0d0d0f; --paper:#fbfbf8; --orange:#ff6a00; --yellow:#ffc800; --red:#e0201a; --steel:#44484f; color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:#888; }
+  .page { width:8.5in; height:11in; margin:0 auto; background:var(--paper); color:var(--ink); font:10.5pt/1.4 Barlow,sans-serif; display:grid; grid-template-rows:auto auto 1fr auto; overflow:hidden; }
+  h1,h2,h3 { font-family:"Saira Condensed",Impact,sans-serif; font-weight:800; text-transform:uppercase; margin:0; line-height:1.02; }
+  .top { background:var(--ink); color:var(--paper); display:flex; justify-content:space-between; align-items:center; padding:.16in .4in; border-bottom:.08in solid var(--red); }
+  .brand { font:800 22pt "Saira Condensed",Impact,sans-serif; letter-spacing:.04em; text-transform:uppercase; } .brand span { color:var(--orange); }
+  .tag { font:700 7.5pt "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; }
+  .hero { background:var(--orange); padding:.28in .4in .3in; display:grid; grid-template-columns:1.25fr .75fr; gap:.3in; align-items:center; }
+  .hero h1 { font-size:37pt; line-height:1.16; } .hero h1 em { font-style:normal; background:var(--ink); color:var(--yellow); padding:0 .1em; }
+  .hero p { margin-top:.12in; font-size:11.5pt; font-weight:500; }
+  .shot { border:.04in solid var(--ink); background:#d7d7d2; aspect-ratio:4/3; position:relative; overflow:hidden; box-shadow:.07in .07in 0 var(--ink); }
+  .shot img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .plate { position:absolute; inset:0; display:grid; align-content:center; padding:.12in; background:#f1f1ec; }
+  .plate h2 { background:var(--red); color:#fff; font-size:8pt; letter-spacing:.12em; text-align:center; padding:.04in; margin-bottom:.03in; }
+  .plate div { display:flex; justify-content:space-between; align-items:baseline; border-top:.015in solid var(--ink); padding:.04in 0; }
+  .plate dt { font:700 5.5pt "JetBrains Mono",monospace; text-transform:uppercase; color:var(--steel); } .plate dd { margin:0; font:800 11pt "Saira Condensed",Impact,sans-serif; text-transform:uppercase; }
+  .plate dl { margin:0; }
+  .shot.has-img .plate { display:none; }
+  .glance { display:grid; grid-template-columns:repeat(5,1fr); background:var(--ink); color:var(--paper); border-bottom:.06in solid var(--red); }
+  .glance div { text-align:center; padding:.1in 0; border-right:.01in solid #2a2c31; } .glance div:last-child { border-right:0; }
+  .glance b { display:block; font:800 24pt/1 "Saira Condensed",Impact,sans-serif; color:var(--yellow); } .glance span { font:700 6.5pt "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; }
+  .body { padding:.22in .4in 0; display:grid; grid-template-columns:1fr 1fr; gap:.28in; align-content:start; }
+  h2 { font-size:15pt; border-bottom:.04in solid var(--orange); padding-bottom:.03in; margin-bottom:.08in; }
+  ul { margin:0; padding:0; list-style:none; display:grid; gap:.05in; } li { padding-left:.17in; position:relative; } li::before { content:""; position:absolute; left:0; top:.07in; width:.08in; height:.08in; background:var(--orange); }
+  .steps { counter-reset:s; } .steps li::before { counter-increment:s; content:counter(s); background:var(--ink); color:var(--yellow); width:.15in; height:.15in; top:.02in; font:800 8pt/.15in "Saira Condensed",sans-serif; text-align:center; }
+  .steps li { padding-left:.24in; }
+  .box { border:.03in solid var(--ink); padding:.1in .12in; margin-top:.12in; background:var(--yellow); font-weight:600; }
+  .box.fine { background:var(--paper); font-weight:400; font-size:8.5pt; }
+.shots { padding:.16in .4in 0; display:grid; grid-template-columns:1fr 1fr; gap:.28in; }
+  .shots figure { margin:0; border:.03in solid var(--ink); } .shots img { display:block; width:100%; height:1.0in; object-fit:cover; object-position:center 35%; }
+  .shots figcaption { font:700 7pt "JetBrains Mono",monospace; letter-spacing:.06em; text-transform:uppercase; padding:.05in .1in; border-top:.03in solid var(--ink); background:var(--yellow); }
+  .foot { background:var(--ink); color:#cfd2d6; padding:.14in .4in; font-size:7.5pt; border-top:.06in solid var(--red); display:grid; grid-template-columns:1fr auto; gap:.2in; align-items:end; }
+  .foot strong { color:var(--paper); font-size:10pt; } .cta { background:var(--orange); color:var(--ink); font:800 14pt "Saira Condensed",Impact,sans-serif; text-transform:uppercase; letter-spacing:.05em; padding:.07in .16in; text-align:center; }
+  @media print { html,body { background:none; } .page { margin:0; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top"><div class="brand">Lift<span>Sim</span> Pro™</div><div class="tag">Powered industrial truck operator trainer</div></div>
+
+  <div class="hero">
+    <div>
+      <h1>Get seat time <em>before</em> the real truck.</h1>
+      <p>Formal instruction, a pre-use inspection, a 3D simulator and a scored evaluation for warehouse, distribution and convention move-in and tear-out work. Built around OSHA 29 CFR 1910.178.</p>
+    </div>
+    <!-- Photo slot: images/hero-data-plate.jpg. The drawn plate shows until the photo exists. -->
+    <div class="shot" id="shot">
+      <img src="images/hero-data-plate.jpg" alt="Forklift data plate" onload="document.getElementById('shot').classList.add('has-img')" onerror="this.remove()">
+      <div class="plate"><h2>Simulated truck data plate</h2><dl>
+        <div><dt>Truck type</dt><dd>Sit-down counterbalance</dd></div>
+        <div><dt>Rated capacity</dt><dd>5,000 lb @ 24 in</dd></div>
+        <div><dt>Max lift height</dt><dd>15′ 7″</dd></div>
+        <div><dt>Pass mark</dt><dd>80 / 100</dd></div></dl></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="glance">
+      <div><b>12</b><span>Lessons</span></div><div><b>20</b><span>Test questions</span></div><div><b>6</b><span>Skill courses</span></div><div><b>4</b><span>Truck types</span></div><div><b>80</b><span>Pass mark of 100</span></div>
+    </div>
+    <div class="body">
+      <div>
+        <h2>The seven-step path</h2>
+        <ul class="steps">
+          <li><b>Classroom.</b> Twelve lessons on every topic in 1910.178(l)(3).</li>
+          <li><b>Knowledge test.</b> 20 randomized questions, pass at 80%.</li>
+          <li><b>Pre-use inspection.</b> 3D walk-around with hidden defects and the tag-out call.</li>
+          <li><b>Controls &amp; start-up.</b> Every lever, pedal and switch.</li>
+          <li><b>Skill courses.</b> Loads, racks, crates, trailers, pedestrians, hazards.</li>
+          <li><b>Final evaluation.</b> Scored course. One critical error fails it.</li>
+          <li><b>Training record.</b> Copy as text or for a spreadsheet.</li>
+        </ul>
+        <div class="box">Trucks: counterbalance (Class IV/V), reach truck (Class II), order picker (Class II), pallet truck (Class III).</div>
+      </div>
+      <div>
+        <h2>Why buyers choose it</h2>
+        <ul>
+          <li><b>Honest about its role.</b> It delivers formal instruction and simulated practice. The employer still trains on the real truck, evaluates and certifies.</li>
+          <li><b>Show-floor ready.</b> Includes convention move-in and tear-out scenarios, pedestrians, docks and trailers.</li>
+          <li><b>Runs offline.</b> One file. No installs, servers or accounts. Windows, macOS, ChromeOS, tablets.</li>
+          <li><b>Your data stays yours.</b> Records stay in the trainee's browser. We never receive them.</li>
+          <li><b>Signed licenses.</b> Each key is issued to one organization by name.</li>
+        </ul>
+        <div class="box fine"><b>Licensing.</b> Per organization, by number of trainees or devices, for internal operator training at its own locations. Ask about a pilot.</div>
+      </div>
+    </div>
+    <div class="shots">
+      <figure><img src="images/product-inspection.jpg" alt="3D pre-use inspection"><figcaption>3D pre-use inspection: 16 checkpoints on the counterbalance</figcaption></figure>
+      <figure><img src="images/product-simulator.jpg" alt="3D simulator"><figcaption>3D simulator with live speed, tilt, load and stability</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>
+      <strong>Brittany Halfpenny · LiftSim Pro™ · Boulder City, Nevada</strong><br>
+      <span id="contact"></span>
+      LiftSim Pro does not certify operators and is not approved or endorsed by OSHA or any truck manufacturer. © 2026 Brittany Halfpenny. All rights reserved.
+    </div>
+    <div class="cta">Request a demo</div>
+  </div>
+</div>
+<script>
+  // Fill in to print contact details on the sheet, then re-run: node tools/build-sheet.js
+  const CONTACT = { email: "", phone: "", web: "" };
+  const parts = [CONTACT.email, CONTACT.phone, CONTACT.web].filter(Boolean);
+  if (parts.length) document.getElementById("contact").innerHTML = "<strong>" + parts.join(" · ") + "</strong><br>";
+</script>
+</body>
+</html>

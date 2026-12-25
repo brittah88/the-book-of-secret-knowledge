@@ -1,0 +1,7 @@
+node_modules/
+private/
+.env
+.env.*
+*.b64
+*.pem
+.vercel/

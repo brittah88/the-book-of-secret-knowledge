@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LiftSim Pro</title>
-<meta name="claude:search" content="Marketing landing page for LiftSim Pro, a forklift operator training simulator for warehouse, distribution and convention work. Shows the seven-step training path, the scored final evaluation, what the employer still must do under OSHA 1910.178(l), who the software is for, and a demo request form. Styled like industrial floor signage in safety yellow, black and concrete grey.">
-<meta name="description" content="LiftSim Pro is a forklift operator training simulator: formal instruction, pre-use inspection, a 3D simulator and a scored evaluation. Runs offline in a browser. Request a demo.">
+<meta name="claude:search" content="Brochure-style marketing page for LiftSim Pro, a forklift operator training simulator for warehouse, distribution and convention work. Shows real screenshots of the product, the 12-lesson curriculum, the scored evaluation, what the employer still must do under OSHA 1910.178(l), a table for checking every claim against the product, pricing and checkout, and a demo request form. Styled like industrial floor signage in safety orange, yellow, red and black.">
+<meta name="description" content="LiftSim Pro is a forklift operator training simulator: 12 lessons, a pre-use inspection, a 3D simulator and a scored evaluation. Runs offline in a browser. Built around 29 CFR 1910.178(l).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Saira+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  /* Palette: safety orange, yellow, red and black. Layout idea: a warehouse floor plan. Painted yellow aisle line runs down the page; sections are marked zones; the hero's data plate is the one bold object. */
+  /* Palette: safety orange, yellow, red and black on concrete. Layout idea: a printed brochure panel by panel, each panel a marked zone of the warehouse floor. */
   :root {
     --concrete: #ecebe6;
     --paper: #fbfbf8;
@@ -27,99 +27,87 @@
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--concrete); color: var(--ink);
-    font-family: var(--body); font-size: 18px; line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
+  body { margin: 0; background: var(--concrete); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 6px var(--yellow); }
   .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
-  h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 0.98; margin: 0; text-wrap: balance; text-transform: uppercase; letter-spacing: 0.005em; }
-  h1 { font-size: clamp(3.2rem, 8.4vw, 6.6rem); line-height: 1.12; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.02; margin: 0; text-wrap: balance; text-transform: uppercase; letter-spacing: 0.005em; }
+  h1 { font-size: clamp(3.2rem, 8.4vw, 6.4rem); line-height: 1.12; }
   h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
   h3 { font-size: 1.55rem; line-height: 1.05; }
   p { margin: 0; }
   .tag { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 
   /* top bar */
-  .bar { background: var(--ink); color: var(--paper); border-bottom: 6px solid var(--red); }
+  .bar { background: var(--ink); color: var(--paper); border-bottom: 6px solid var(--red); position: sticky; top: 0; z-index: 10; }
   .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; flex-wrap: wrap; }
   .brand { font-family: var(--display); font-weight: 800; font-size: 1.6rem; letter-spacing: 0.04em; text-decoration: none; text-transform: uppercase; }
   .brand span { color: var(--orange); }
   .brand sup { font-size: 0.5em; font-family: var(--body); font-weight: 600; margin-left: 2px; }
-  nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; font-weight: 600; font-size: 0.95rem; }
+  nav { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; font-weight: 600; font-size: 0.95rem; }
   nav a { text-decoration: none; opacity: 0.85; }
   nav a:hover { opacity: 1; text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 6px; }
   nav a.cta { background: var(--orange); color: var(--ink); padding: 8px 16px; opacity: 1; font-weight: 700; }
   nav a.cta:hover { text-decoration: none; background: var(--yellow); }
 
-  /* hero */
-  .hero { padding-block: 56px 64px; background: var(--orange); }
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 48px; align-items: center; }
-  .zone { display: inline-flex; gap: 10px; align-items: center; margin-bottom: 20px; }
-  .zone i { width: 38px; height: 12px; background: var(--stripe); display: inline-block; }
-  .hero h1 em { font-style: normal; background: var(--ink); color: var(--yellow); padding: 0 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-  .lede { margin-top: 24px; font-size: 1.25rem; max-width: 34em; color: var(--ink); font-weight: 500; }
-  .actions { margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn { display: inline-block; font-family: var(--display); font-weight: 800; font-size: 1.25rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; padding: 14px 26px; border: 3px solid var(--ink); cursor: pointer; background: var(--ink); color: var(--paper); transition: transform .12s ease, box-shadow .12s ease; }
+  /* buttons */
+  .btn { display: inline-block; font-family: var(--display); font-weight: 800; font-size: 1.25rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; padding: 14px 26px; border: 3px solid var(--ink); cursor: pointer; background: var(--ink); color: var(--paper); transition: transform .12s ease, box-shadow .12s ease; text-align: center; }
   .btn:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--yellow); }
   .btn.alt { background: var(--yellow); color: var(--ink); }
-  .facts { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--ink); }
+  .btn.alt:hover { box-shadow: 6px 6px 0 var(--ink); }
 
-  /* data plate */
-  .plate { position: relative; background: #f1f1ec; border: 4px solid var(--ink); padding: 26px 24px 22px; box-shadow: 10px 10px 0 var(--ink); }
+  /* photo / screenshot slots */
+  .slot { margin: 0; border: 4px solid var(--ink); background: var(--paper); }
+  .slot .frame { position: relative; aspect-ratio: 16 / 10; background: #d7d7d2; overflow: hidden; }
+  .slot .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .slot figcaption { padding: 10px 14px 12px; font-size: 0.9rem; line-height: 1.4; border-top: 4px solid var(--ink); background: var(--paper); color: #2b3037; }
+  .slot figcaption b { font-family: var(--display); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink); display: block; }
+  .slot .ph { display: none; position: absolute; inset: 0; place-items: center; text-align: center; padding: 16px; background: repeating-linear-gradient(-45deg, #dcdcd6 0 12px, #e8e8e3 12px 24px); color: var(--steel); }
+  .slot .ph span { background: var(--paper); border: 3px dashed var(--ink); padding: 10px 14px; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1.5; }
+  .slot.empty img { display: none; }
+  .slot.empty .ph { display: grid; }
+
+  /* hero */
+  .hero { padding-block: 56px 64px; background: var(--orange); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: center; }
+  .zone { display: inline-flex; gap: 10px; align-items: center; margin-bottom: 20px; }
+  .zone i { width: 38px; height: 12px; background: var(--stripe); display: inline-block; }
+  .hero h1 em { font-style: normal; background: var(--ink); color: var(--yellow); padding: 0 0.12em; display: inline-block; line-height: 1; margin-block: 0.04em; }
+  .lede { margin-top: 24px; font-size: 1.25rem; max-width: 34em; color: var(--ink); font-weight: 500; }
+  .actions { margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .facts { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--ink); }
+  .hero .slot { box-shadow: 10px 10px 0 var(--ink); }
+  .hero .slot .frame { aspect-ratio: 4 / 3; }
+  .hero .slot.empty .ph { background: #d9d9d4; padding: 14px; }
+  .plate { position: relative; background: #f1f1ec; border: 4px solid var(--ink); padding: 22px 22px 16px; width: 100%; margin: 0; }
   .plate::before, .plate::after { content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #8b9097; border: 2px solid var(--ink); top: 10px; }
   .plate::before { left: 10px; } .plate::after { right: 10px; }
-  .plate h2 { font-size: 1.1rem; letter-spacing: 0.14em; text-align: center; margin: -6px -4px 14px; padding: 8px; background: var(--red); color: #fff; }
-  .plate dl { margin: 0; display: grid; grid-template-columns: 1fr; border-top: 2px solid var(--ink); }
-  .plate .row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 10px 0; border-bottom: 2px solid var(--ink); }
-  .plate dt { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--steel); }
-  .plate dd { margin: 0; font-family: var(--display); font-weight: 800; font-size: 1.7rem; line-height: 1; text-align: right; font-variant-numeric: tabular-nums; }
-  .plate dd small { font-size: 0.95rem; font-weight: 700; }
-  .plate figcaption { margin-top: 12px; font-size: 0.8rem; color: var(--steel); text-align: center; }
-  .plate { margin: 0; }
+  .plate h2 { font-size: 1.05rem; letter-spacing: 0.14em; text-align: center; margin: -6px -4px 10px; padding: 8px; background: var(--red); color: #fff; }
+  .plate .row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 8px 0; border-top: 2px solid var(--ink); text-align: left; }
+  .plate dt { font-family: var(--mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--steel); }
+  .plate dd { margin: 0; font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1; text-align: right; font-variant-numeric: tabular-nums; }
+  .plate dd small { font-size: 0.9rem; font-weight: 700; }
 
   .stripe { height: 22px; background: var(--stripe); }
 
+  /* at a glance */
+  .glance { background: var(--ink); color: var(--paper); border-bottom: 6px solid var(--red); }
+  .glance .wrap { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .glance .n { padding: 26px 14px; text-align: center; border-right: 2px solid #2a2c31; }
+  .glance .n:last-child { border-right: 0; }
+  .glance b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1; color: var(--yellow); font-variant-numeric: tabular-nums; }
+  .glance span { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #cfd2d6; }
+
   section { padding-block: 84px; position: relative; }
-  #evaluation { background: var(--yellow); border-bottom: 4px solid var(--ink); }
-  #evaluation .head p { color: var(--ink); }
-  #evaluation .tag { color: var(--ink); }
-  .head { display: grid; gap: 14px; margin-bottom: 44px; max-width: 760px; }
+  .head { display: grid; gap: 14px; margin-bottom: 44px; max-width: 780px; }
   .head p { color: #2b3037; font-size: 1.15rem; }
 
-  /* training path */
-  .path { background: var(--paper); border-block: 4px solid var(--ink); }
-  .steps { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 0; }
-  .steps::before { content: ""; position: absolute; left: 31px; top: 20px; bottom: 20px; width: 0; border-left: 6px dashed var(--orange); }
-  .steps li { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 22px; padding: 18px 0; }
-  .num { z-index: 1; width: 64px; height: 64px; background: var(--ink); color: var(--yellow); font-family: var(--display); font-weight: 800; font-size: 2.2rem; display: grid; place-items: center; border: 4px solid var(--ink); outline: 4px solid var(--orange); outline-offset: -8px; }
-  .steps h3 { margin-bottom: 4px; }
-  .steps p { color: #2b3037; max-width: 46em; }
-  .steps .meta { margin-top: 6px; color: var(--steel); }
+  /* gallery */
+  .gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
+  .gallery .slot { grid-column: span 2; }
+  .gallery .slot:nth-child(n+4) { grid-column: span 3; }
 
-  /* evaluation */
-  .score { display: grid; gap: 10px; margin-bottom: 36px; }
-  .scorebar { position: relative; display: flex; height: 64px; border: 4px solid var(--ink); background: var(--paper); font-family: var(--display); font-weight: 800; text-transform: uppercase; }
-  .scorebar div { display: grid; place-items: center; font-size: 1.15rem; letter-spacing: 0.05em; }
-  .scorebar .a { width: 15%; background: var(--orange); border-right: 4px solid var(--ink); }
-  .scorebar .b { width: 85%; background: var(--paper); }
-  .passline { position: absolute; left: 80%; top: -14px; bottom: -14px; width: 0; border-left: 4px solid var(--red); }
-  .passline span { position: absolute; top: -30px; left: 8px; white-space: nowrap; color: var(--red); font-family: var(--mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; }
-  .scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.75rem; color: var(--steel); font-variant-numeric: tabular-nums; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-  .stop { background: var(--ink); color: var(--paper); padding: 28px; border: 4px solid var(--ink); border-top: 14px solid var(--red); }
-  .stop h3 { color: var(--orange); margin-bottom: 14px; display: flex; gap: 12px; align-items: center; }
-  .stop h3::before { content: ""; width: 26px; height: 26px; background: var(--red); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); flex: none; }
-  .stop ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-  .stop li { padding-left: 22px; position: relative; }
-  .stop li::before { content: "×"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
-  .plain { padding: 28px; border: 4px solid var(--ink); background: var(--paper); }
-  .plain h3 { margin-bottom: 10px; }
-  .plain p + p { margin-top: 10px; }
-
-  /* compliance */
+  /* standard */
   .compliance { background: var(--ink); color: var(--paper); }
   .compliance .head p { color: #cfd2d6; }
   .compliance h2 em { font-style: normal; color: var(--orange); }
@@ -134,32 +122,105 @@
   .split .cite { margin-top: 16px; opacity: 0.8; }
   .note { margin-top: 22px; color: #cfd2d6; max-width: 46em; }
 
+  /* curriculum */
+  .path { background: var(--paper); border-block: 4px solid var(--ink); }
+  .pathgrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 48px; align-items: start; }
+  .steps { list-style: none; margin: 0; padding: 0; position: relative; }
+  .steps::before { content: ""; position: absolute; left: 31px; top: 20px; bottom: 20px; border-left: 6px dashed var(--orange); }
+  .steps li { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 22px; padding: 16px 0; }
+  .num { z-index: 1; width: 64px; height: 64px; background: var(--ink); color: var(--yellow); font-family: var(--display); font-weight: 800; font-size: 2.2rem; display: grid; place-items: center; border: 4px solid var(--ink); outline: 4px solid var(--orange); outline-offset: -8px; }
+  .steps h3 { margin-bottom: 4px; }
+  .steps p { color: #2b3037; max-width: 46em; font-size: 1rem; }
+  .steps .meta { margin-top: 6px; color: var(--steel); }
+  .lessons { border: 4px solid var(--ink); background: var(--paper); position: sticky; top: 90px; }
+  .lessons h3 { background: var(--ink); color: var(--yellow); padding: 12px 18px; }
+  .lessons ol { margin: 0; padding: 8px 18px 14px 50px; display: grid; gap: 2px; }
+  .lessons li { padding: 5px 0; border-bottom: 1px solid #d6d6d0; font-weight: 500; font-size: 0.98rem; line-height: 1.3; }
+  .lessons li:last-child { border-bottom: 0; }
+  .lessons li::marker { font-family: var(--mono); font-weight: 700; color: var(--red); }
+  .lessons li.hl { font-weight: 700; background: linear-gradient(transparent 55%, var(--yellow) 55%); }
+
+  /* evaluation */
+  #evaluation { background: var(--yellow); border-bottom: 4px solid var(--ink); }
+  #evaluation .head p, #evaluation .tag { color: var(--ink); }
+  .score { display: grid; gap: 10px; margin-bottom: 36px; }
+  .scorebar { position: relative; display: flex; height: 64px; border: 4px solid var(--ink); background: var(--paper); font-family: var(--display); font-weight: 800; text-transform: uppercase; }
+  .scorebar div { display: grid; place-items: center; font-size: 1.15rem; letter-spacing: 0.05em; }
+  .scorebar .a { width: 15%; background: var(--orange); border-right: 4px solid var(--ink); }
+  .scorebar .b { width: 85%; }
+  .passline { position: absolute; left: 80%; top: -14px; bottom: -14px; width: 0; border-left: 4px solid var(--red); }
+  .passline span { position: absolute; top: -30px; left: 8px; white-space: nowrap; color: var(--red); font-family: var(--mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; }
+  .scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.75rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .evalgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .stop { background: var(--ink); color: var(--paper); padding: 28px; border: 4px solid var(--ink); border-top: 14px solid var(--red); }
+  .stop h3 { color: var(--orange); margin-bottom: 14px; display: flex; gap: 12px; align-items: center; }
+  .stop h3::before { content: ""; width: 26px; height: 26px; background: var(--red); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); flex: none; }
+  .stop ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .stop li { padding-left: 22px; position: relative; }
+  .stop li::before { content: "×"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+  .evalnote { margin-top: 22px; padding: 18px 20px; border: 4px solid var(--ink); background: var(--paper); font-size: 1rem; }
+
+  /* claims */
+  .tablewrap { overflow-x: auto; border: 4px solid var(--ink); background: var(--paper); }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; }
+  th, td { text-align: left; padding: 13px 16px; border-bottom: 2px solid var(--ink); vertical-align: top; font-size: 1rem; }
+  th { background: var(--ink); color: var(--yellow); font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 1.05rem; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 600; }
+  td .tag { color: var(--red); }
+  .verified { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .verified .seal { background: var(--red); color: #fff; padding: 6px 12px; }
+
+  /* about */
+  .about { background: var(--ink); color: var(--paper); }
+  .about .wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; }
+  .about .slot { box-shadow: 10px 10px 0 var(--orange); border-color: var(--paper); }
+  .about .slot .frame { aspect-ratio: 4 / 5; }
+  .about h2 em { font-style: normal; color: var(--yellow); }
+  .about p { color: #d8dadd; margin-top: 18px; max-width: 36em; }
+  .creds { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .creds li { padding: 12px 16px; border-left: 8px solid var(--orange); background: #1a1b1f; font-weight: 600; }
+  .creds li span { display: block; font-weight: 400; color: #b9bcc2; font-size: 0.95rem; }
+
   /* audiences */
   .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-  .card { background: var(--paper); border: 4px solid var(--ink); padding: 22px 20px 24px; display: grid; gap: 10px; align-content: start; }
+  .card { background: var(--paper); border: 4px solid var(--ink); border-top-width: 16px; padding: 22px 20px 24px; display: grid; gap: 10px; align-content: start; }
+  .card:nth-child(1) { border-top-color: var(--orange); } .card:nth-child(2) { border-top-color: var(--yellow); } .card:nth-child(3) { border-top-color: var(--red); } .card:nth-child(4) { border-top-color: var(--ink); }
   .card .tag { color: var(--steel); }
-  .card { border-top-width: 16px; }
-  .card:nth-child(1) { border-top-color: var(--orange); }
-  .card:nth-child(2) { border-top-color: var(--yellow); }
-  .card:nth-child(3) { border-top-color: var(--red); }
-  .card:nth-child(4) { border-top-color: var(--ink); }
   .card p { font-size: 1rem; color: #2b3037; }
+  .strip { margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 
   /* practical */
   .practical { background: var(--paper); border-block: 4px solid var(--ink); }
-  .specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 4px solid var(--ink); }
-  .spec { padding: 22px; border-right: 4px solid var(--ink); border-bottom: 4px solid var(--ink); margin: 0 -4px -4px 0; }
-  .spec h3 { margin-bottom: 8px; }
+  .pgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; }
+  .specs { display: grid; gap: 0; border: 4px solid var(--ink); }
+  .spec { padding: 18px 20px; border-bottom: 4px solid var(--ink); }
+  .spec:last-child { border-bottom: 0; }
+  .spec h3 { margin-bottom: 6px; }
   .spec:nth-child(odd) h3 { color: var(--red); }
   .spec p { font-size: 1rem; color: #2b3037; }
-  .trucks { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; }
-  .trucks span { border: 3px solid var(--ink); padding: 6px 14px; font-family: var(--display); font-weight: 700; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.04em; background: var(--orange); }
+  .trucks { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .trucks span { border: 3px solid var(--ink); padding: 6px 14px; font-family: var(--display); font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.04em; background: var(--orange); line-height: 1.1; }
+  .trucks span small { display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.04em; font-weight: 700; }
+
+  /* pricing */
+  .pricing { background: var(--yellow); border-bottom: 4px solid var(--ink); }
+  .pricing .head p { color: var(--ink); }
+  .pricing .tag { color: var(--ink); }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .plan { background: var(--paper); border: 4px solid var(--ink); padding: 24px; display: grid; gap: 12px; align-content: start; box-shadow: 8px 8px 0 var(--ink); }
+  .plan .price { font-family: var(--display); font-weight: 800; font-size: 3rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  .plan .price small { font-size: 1rem; font-family: var(--mono); font-weight: 700; color: var(--steel); }
+  .plan .seats { font-family: var(--mono); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--red); }
+  .plan p { font-size: 1rem; color: #2b3037; }
+  .plan .btn { width: 100%; }
+  .plan.soon { border-style: dashed; box-shadow: none; }
 
   /* form */
   .demo { background: var(--orange); border-bottom: 4px solid var(--ink); }
   .demo .head p { color: var(--ink); font-weight: 500; }
   .demo .tag { color: var(--ink); }
-  .demo .wrap { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
+  .demo .wrap.two { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
   .demo .head { margin-bottom: 0; }
   form { background: var(--paper); border: 4px solid var(--ink); padding: 28px; display: grid; gap: 16px; box-shadow: 10px 10px 0 var(--ink); }
   label { display: grid; gap: 6px; font-weight: 600; font-size: 0.95rem; }
@@ -171,12 +232,12 @@
   .out { display: none; border: 4px solid var(--ink); background: var(--yellow); padding: 20px; gap: 12px; }
   .out.show { display: grid; }
   .out pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 0.85rem; background: var(--paper); border: 3px solid var(--ink); padding: 12px; }
-  .out .btn { font-size: 1.05rem; padding: 10px 18px; }
+  .out .btn { font-size: 1.05rem; padding: 10px 18px; width: auto; }
   .out .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
   .err { color: var(--red); font-weight: 600; min-height: 1.2em; font-size: 0.95rem; }
 
   /* faq */
-  .faq { background: var(--paper); border-top: 4px solid var(--ink); }
+  .faq { background: var(--paper); }
   details { border-bottom: 3px solid var(--ink); }
   details:first-of-type { border-top: 3px solid var(--ink); }
   summary { cursor: pointer; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.5rem; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
@@ -190,26 +251,25 @@
   footer strong { color: var(--paper); }
 
   @media (max-width: 920px) {
-    .hero .wrap, .demo .wrap, .two, .split { grid-template-columns: 1fr; }
+    .hero .wrap, .demo .wrap.two, .split, .evalgrid, .about .wrap, .pgrid, .pathgrid { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr 1fr; } .gallery .slot, .gallery .slot:nth-child(n+4) { grid-column: span 1; } .gallery .slot:first-child { grid-column: span 2; }
     .cards { grid-template-columns: 1fr 1fr; }
-    .specs { grid-template-columns: 1fr; }
-    .plate { max-width: 460px; }
+    .glance .wrap { grid-template-columns: repeat(3, 1fr); } .glance .n:nth-child(3) { border-right: 0; } .glance .n { border-bottom: 2px solid #2a2c31; }
+    .lessons { position: static; }
+    .about .slot { max-width: 420px; }
   }
   @media (max-width: 560px) {
     body { font-size: 17px; }
     section { padding-block: 60px; }
-    .cards, .grid2 { grid-template-columns: 1fr; }
+    .cards, .grid2, .strip, .gallery { grid-template-columns: 1fr; } .gallery .slot, .gallery .slot:first-child, .gallery .slot:nth-child(n+4) { grid-column: auto; }
+    .glance .wrap { grid-template-columns: repeat(2, 1fr); } .glance .n:nth-child(3) { border-right: 2px solid #2a2c31; } .glance .n:nth-child(2n) { border-right: 0; }
     .steps li { grid-template-columns: 52px 1fr; gap: 16px; }
-    .num { width: 52px; height: 52px; font-size: 1.8rem; }
-    .steps::before { left: 25px; }
-    .split > div, .stop, .plain, form { padding: 20px; }
-    nav { gap: 14px; }
+    .num { width: 52px; height: 52px; font-size: 1.8rem; } .steps::before { left: 25px; }
+    .split > div, .stop, form { padding: 20px; }
+    nav { gap: 12px; } nav a:not(.cta) { display: none; }
     .scorebar div { font-size: 0.85rem; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .btn { transition: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
 </style>
 </head>
 <body>
@@ -218,10 +278,11 @@
   <div class="wrap">
     <a class="brand" href="#top">Lift<span>Sim</span> Pro<sup>™</sup></a>
     <nav aria-label="Main">
-      <a href="#path">Training path</a>
+      <a href="#see-it">See it</a>
+      <a href="#path">Curriculum</a>
       <a href="#evaluation">Evaluation</a>
-      <a href="#osha">OSHA</a>
-      <a href="#who">Who it's for</a>
+      <a href="#claims">Check our claims</a>
+      <a href="#pricing">Pricing</a>
       <a class="cta" href="#demo">Request a demo</a>
     </nav>
   </div>
@@ -233,84 +294,73 @@
       <div>
         <div class="zone tag"><i aria-hidden="true"></i> Powered industrial truck operator trainer</div>
         <h1>Get seat time <em>before</em> the real truck.</h1>
-        <p class="lede">LiftSim Pro takes a trainee through formal instruction, a pre-use inspection, a 3D simulator and a scored evaluation. It is built for warehouse, distribution and convention move-in and tear-out work, and it gives your trainer a training record at the end.</p>
+        <p class="lede">LiftSim Pro takes a trainee through formal instruction, a pre-use inspection, a 3D simulator and a scored evaluation. It is built around OSHA 29 CFR 1910.178 for warehouse, distribution and convention move-in and tear-out work, and it gives your trainer a training record at the end.</p>
         <div class="actions">
           <a class="btn" href="#demo">Request a demo</a>
-          <a class="btn alt" href="#path">See the training path</a>
+          <a class="btn alt" href="#see-it">See the product</a>
         </div>
-        <p class="facts tag"><span>29 CFR 1910.178</span><span>Runs offline</span><span>Nothing to install</span></p>
+        <p class="facts tag"><span>Runs offline</span><span>Nothing to install</span><span>Your data stays with you</span></p>
       </div>
 
-      <figure class="plate" aria-label="Simulated truck data plate">
-        <h2>Simulated truck data plate</h2>
-        <dl>
-          <div class="row"><dt>Truck type</dt><dd>Sit-down counterbalance</dd></div>
-          <div class="row"><dt>Rated capacity</dt><dd>5,000 <small>LB</small> @ 24 <small>IN</small></dd></div>
-          <div class="row"><dt>Max lift height</dt><dd>15′ 7″</dd></div>
-          <div class="row"><dt>Speed limit in sim</dt><dd>5 <small>MPH</small></dd></div>
-          <div class="row"><dt>Pass mark</dt><dd>80 <small>/ 100</small></dd></div>
-        </dl>
-        <figcaption>The default truck in LiftSim Pro. Trainees read the plate, then load to it.</figcaption>
+      <!-- PHOTO SLOT: drop a real photo of a forklift data plate at images/hero-data-plate.jpg (landscape, about 1600 x 1200). Until it exists, the drawn plate below shows instead. Crop out manufacturer names or logos. -->
+      <figure class="slot" id="heroSlot">
+        <div class="frame">
+          <img src="images/hero-data-plate.jpg" alt="Close-up photo of a forklift capacity data plate" onerror="this.closest('.slot').classList.add('empty')">
+          <div class="ph">
+            <dl class="plate" aria-label="Simulated truck data plate" style="margin:0">
+              <h2>Simulated truck data plate</h2>
+              <div class="row"><dt>Truck type</dt><dd>Sit-down counterbalance</dd></div>
+              <div class="row"><dt>Rated capacity</dt><dd>5,000 <small>LB</small> @ 24 <small>IN</small></dd></div>
+              <div class="row"><dt>Max lift height</dt><dd>15′ 7″</dd></div>
+              <div class="row"><dt>Speed limit in sim</dt><dd>5 <small>MPH</small></dd></div>
+              <div class="row"><dt>Pass mark</dt><dd>80 <small>/ 100</small></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption><b>Every truck has a data plate</b>LiftSim Pro teaches operators to read it and load to it before they ever touch a real truck. Lesson 4 covers capacity, load center and the data plate.</figcaption>
       </figure>
     </div>
   </div>
   <div class="stripe" aria-hidden="true"></div>
 
-  <section class="path" id="path">
+  <div class="glance" aria-label="LiftSim Pro at a glance">
     <div class="wrap">
-      <div class="head">
-        <span class="tag">The training path</span>
-        <h2>Seven steps, top to bottom.</h2>
-        <p>Trainees work through the path in order. Progress saves as they go, and the final evaluation stays locked until the earlier steps are done. Trainers can override that lock when they need to.</p>
-      </div>
-      <ol class="steps">
-        <li><div class="num" aria-hidden="true">1</div><div><h3>Classroom</h3><p>Twelve lessons of formal instruction on every topic in 1910.178(l)(3), written for warehouse and convention work.</p><p class="meta tag">12 lessons · time logged per trainee</p></div></li>
-        <li><div class="num" aria-hidden="true">2</div><div><h3>Knowledge test</h3><p>Twenty questions, randomized from the classroom material. Trainees need 80% to pass.</p></div></li>
-        <li><div class="num" aria-hidden="true">3</div><div><h3>Pre-use inspection</h3><p>A 3D walk-around of the truck with hidden defects. The trainee finds them and makes the tag-out call, as 1910.178(q)(7) requires.</p></div></li>
-        <li><div class="num" aria-hidden="true">4</div><div><h3>Controls &amp; start-up</h3><p>Every lever, pedal and switch on the selected truck: power, restraint, horn, lift, tilt, side shift, reach, travel and shutdown.</p></div></li>
-        <li><div class="num" aria-hidden="true">5</div><div><h3>Skill courses</h3><p>Six mini-courses covering loads, racks, crates, trailers, pedestrians and hazards.</p><p class="meta tag">6 courses per truck</p></div></li>
-        <li><div class="num" aria-hidden="true">6</div><div><h3>Final evaluation</h3><p>An inspection plus a scored obstacle course on the same truck. Critical errors fail the run automatically.</p></div></li>
-        <li><div class="num" aria-hidden="true">7</div><div><h3>Training record</h3><p>Documents the formal instruction and simulator results for the employer's own evaluation and certification. The trainee's record copies out as text for your HR file.</p></div></li>
-      </ol>
+      <div class="n"><b>12</b><span>Classroom lessons</span></div>
+      <div class="n"><b>20</b><span>Test questions</span></div>
+      <div class="n"><b>6</b><span>Skill courses</span></div>
+      <div class="n"><b>4</b><span>Truck types</span></div>
+      <div class="n"><b>80</b><span>Pass mark of 100</span></div>
     </div>
-  </section>
+  </div>
 
-  <section id="evaluation">
+  <section id="see-it">
     <div class="wrap">
       <div class="head">
-        <span class="tag">The final evaluation</span>
-        <h2>Scored out of 100. One critical error fails it.</h2>
-        <p>The evaluation checks the habits that keep people from getting hurt, not only whether the trainee can steer. Pass at 80 with no critical errors.</p>
+        <span class="tag">See the product</span>
+        <h2>These are screenshots of the real program.</h2>
+        <p>Nothing on this page is a mock-up. Every image below was captured from LiftSim Pro v1.1 running in a browser.</p>
       </div>
-
-      <div class="score">
-        <div class="scorebar" role="img" aria-label="Score is 15 points for the pre-use inspection and 85 points for the obstacle course. Pass mark is 80.">
-          <div class="a">Inspection 15</div>
-          <div class="b">Obstacle course 85</div>
-          <div class="passline"><span>PASS 80</span></div>
-        </div>
-        <div class="scale" aria-hidden="true"><span>0</span><span>100</span></div>
-      </div>
-
-      <div class="two">
-        <div class="stop">
-          <h3>Automatic fail</h3>
-          <ul>
-            <li>Contact with a pedestrian</li>
-            <li>Tip-over</li>
-            <li>Overload</li>
-            <li>Dropped load</li>
-            <li>Putting a defective truck in service</li>
-            <li>Traveling without the seat belt or lanyard</li>
-            <li>Entering a trailer that is not restrained</li>
-            <li>A major impact</li>
-          </ul>
-        </div>
-        <div class="plain">
-          <h3>What the course includes</h3>
-          <p>The obstacle course is built for the truck the trainee selected. It covers loads, racks, the show floor, pedestrians, the dock and shutdown, with live readouts for speed, fork height, tilt, side shift, load against allowed weight, and stability.</p>
-          <p>Keyboard and mouse work best. Touch screens and USB or Bluetooth game controllers also work.</p>
-        </div>
+      <div class="gallery">
+        <figure class="slot">
+          <div class="frame"><img src="images/product-inspection.jpg" alt="LiftSim Pro 3D pre-use inspection of a counterbalance truck with a 16-item checklist" loading="lazy" onerror="this.closest('.slot').classList.add('empty')"><div class="ph"><span>SCREENSHOT · images/product-inspection.jpg</span></div></div>
+          <figcaption><b>3D pre-use inspection</b>Walk around the truck, check 16 items on the counterbalance (including the data plate and decals), and decide whether it can go in service. Defects are hidden, so trainees have to look.</figcaption>
+        </figure>
+        <figure class="slot">
+          <div class="frame"><img src="images/product-simulator.jpg" alt="LiftSim Pro driving simulator with speed, fork height, tilt, load and stability readouts" loading="lazy" onerror="this.closest('.slot').classList.add('empty')"><div class="ph"><span>SCREENSHOT · images/product-simulator.jpg</span></div></div>
+          <figcaption><b>3D simulator</b>Live speed, fork height, tilt, side shift, load against allowed weight, and a stability bar.</figcaption>
+        </figure>
+        <figure class="slot">
+          <div class="frame"><img src="images/product-classroom.jpg" alt="LiftSim Pro classroom lesson on the operator's role and the OSHA rules" loading="lazy" onerror="this.closest('.slot').classList.add('empty')"><div class="ph"><span>SCREENSHOT · images/product-classroom.jpg</span></div></div>
+          <figcaption><b>Formal instruction</b>Twelve lessons written for warehouse and convention work.</figcaption>
+        </figure>
+        <figure class="slot">
+          <div class="frame"><img src="images/product-training-path.jpg" alt="LiftSim Pro training path with trainee details and truck selection" loading="lazy" onerror="this.closest('.slot').classList.add('empty')"><div class="ph"><span>SCREENSHOT · images/product-training-path.jpg</span></div></div>
+          <figcaption><b>One clear path</b>Pick the truck, follow the steps top to bottom.</figcaption>
+        </figure>
+        <figure class="slot">
+          <div class="frame"><img src="images/product-record.jpg" alt="LiftSim Pro operator training record with formal instruction and simulator results" loading="lazy" onerror="this.closest('.slot').classList.add('empty')"><div class="ph"><span>SCREENSHOT · images/product-record.jpg</span></div></div>
+          <figcaption><b>Training record</b>Copy it as text or straight into a spreadsheet.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -318,9 +368,9 @@
   <section class="compliance" id="osha">
     <div class="wrap">
       <div class="head">
-        <span class="tag" style="color: var(--yellow)">Where it fits under OSHA</span>
+        <span class="tag" style="color: var(--yellow)">Built to the standard</span>
         <h2>It does the classroom and practice. <em>Your site</em> still certifies.</h2>
-        <p>Operator training under 29 CFR 1910.178(l) has three parts: formal instruction, practical training, and an evaluation in the workplace. LiftSim Pro covers the first and gives realistic practice for the second. We say so plainly, because your safety manager will.</p>
+        <p>Operator training under 29 CFR 1910.178(l) has three parts: formal instruction, practical training, and an evaluation in the workplace. LiftSim Pro delivers the first, gives realistic practice for the second, and says so plainly. Your safety manager and your insurer will check, so we wrote it to hold up.</p>
       </div>
       <div class="split">
         <div>
@@ -340,10 +390,135 @@
             <li>Certification of each operator</li>
             <li>Refresher evaluation at least every three years, and when conditions call for it</li>
           </ul>
-          <p class="cite tag">29 CFR 1910.178(l)(2), (l)(4)</p>
+          <p class="cite tag">29 CFR 1910.178(l)(2), (l)(4), (l)(6)</p>
         </div>
       </div>
       <p class="note">LiftSim Pro is not an operator certification, and it is not approved, endorsed or certified by OSHA or any truck manufacturer. Simulator scores support your program. They do not replace your judgment, your site-specific training or the manufacturer's instructions.</p>
+    </div>
+  </section>
+
+  <section class="path" id="path">
+    <div class="wrap">
+      <div class="head">
+        <span class="tag">The curriculum</span>
+        <h2>Seven steps. Twelve lessons.</h2>
+        <p>Trainees work through the path in order. Progress saves as they go, and the final evaluation stays locked until the earlier steps are done. Trainers can override that lock.</p>
+      </div>
+      <div class="pathgrid">
+        <ol class="steps">
+          <li><div class="num" aria-hidden="true">1</div><div><h3>Classroom</h3><p>Twelve lessons of formal instruction on every topic in 1910.178(l)(3), written for warehouse and convention work.</p><p class="meta tag">Time logged per trainee</p></div></li>
+          <li><div class="num" aria-hidden="true">2</div><div><h3>Knowledge test</h3><p>Twenty questions, randomized from the classroom material. Trainees need 80% to pass.</p></div></li>
+          <li><div class="num" aria-hidden="true">3</div><div><h3>Pre-use inspection</h3><p>A 3D walk-around of the truck with hidden defects. The trainee finds them and makes the tag-out call, as 1910.178(q)(7) requires.</p></div></li>
+          <li><div class="num" aria-hidden="true">4</div><div><h3>Controls &amp; start-up</h3><p>Every lever, pedal and switch on the selected truck: power, restraint, horn, lift, tilt, side shift, reach, travel and shutdown.</p></div></li>
+          <li><div class="num" aria-hidden="true">5</div><div><h3>Skill courses</h3><p>Six mini-courses covering loads, racks, crates, trailers, pedestrians and hazards.</p></div></li>
+          <li><div class="num" aria-hidden="true">6</div><div><h3>Final evaluation</h3><p>An inspection plus a scored obstacle course on the same truck. Critical errors fail the run automatically.</p></div></li>
+          <li><div class="num" aria-hidden="true">7</div><div><h3>Training record</h3><p>Documents the formal instruction and simulator results for the employer's own evaluation and certification.</p></div></li>
+        </ol>
+        <aside class="lessons" aria-label="The twelve classroom lessons">
+          <h3>The 12 lessons</h3>
+          <ol>
+            <li>Your role, the rules, and this program</li>
+            <li>Forklift vs. car: why trucks behave differently</li>
+            <li>Controls and instruments</li>
+            <li class="hl">Capacity, load center, and the data plate</li>
+            <li>Stability: why trucks tip</li>
+            <li>Daily pre-operation inspection</li>
+            <li>Fueling and battery charging</li>
+            <li>Traveling: speed, horn, and right-of-way</li>
+            <li>Picking up, stacking, and unstacking loads</li>
+            <li>Pedestrians and the convention floor</li>
+            <li>Docks, trailers, and narrow aisles</li>
+            <li>Parking, leaving the truck, and refresher training</li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="evaluation">
+    <div class="wrap">
+      <div class="head">
+        <span class="tag">The final evaluation</span>
+        <h2>Scored out of 100. One critical error fails it.</h2>
+        <p>The evaluation checks the habits that keep people from getting hurt, not only whether the trainee can steer. Pass at 80 with no critical errors.</p>
+      </div>
+      <div class="score">
+        <div class="scorebar" role="img" aria-label="Score is 15 points for the pre-use inspection and 85 points for the obstacle course. Pass mark is 80.">
+          <div class="a">Inspection 15</div>
+          <div class="b">Obstacle course 85</div>
+          <div class="passline"><span>PASS 80</span></div>
+        </div>
+        <div class="scale" aria-hidden="true"><span>0</span><span>100</span></div>
+      </div>
+      <div class="evalgrid">
+        <div class="stop">
+          <h3>Automatic fail</h3>
+          <ul>
+            <li>Contact with a pedestrian</li>
+            <li>Tip-over</li>
+            <li>Overload</li>
+            <li>Dropped load</li>
+            <li>Putting a defective truck in service</li>
+            <li>Traveling without the seat belt or lanyard</li>
+            <li>Entering a trailer that is not restrained</li>
+            <li>A major impact</li>
+          </ul>
+        </div>
+        <div>
+          <p class="tag" style="margin-bottom:10px">Obstacle course: loads, racks, the show floor, pedestrians, the dock and shutdown</p>
+          <p class="evalnote">The course is built for the truck the trainee selected. Live readouts show speed, fork height, tilt, side shift, load against allowed weight, and stability. Keyboard and mouse work best, and touch screens and USB or Bluetooth game controllers also work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="claims">
+    <div class="wrap">
+      <div class="head">
+        <span class="tag">Check our claims</span>
+        <h2>Don't take our word for it. Check the product.</h2>
+        <p>Every number on this page comes from LiftSim Pro itself. Run the demo and look each one up yourself. If we ever publish something the product doesn't do, we want to hear about it.</p>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>What this page says</th><th>Where to see it in the program</th></tr></thead>
+          <tbody>
+            <tr><td>12 classroom lessons</td><td>Step 1, Classroom. The lesson list on the left shows all twelve.</td></tr>
+            <tr><td>20-question test, pass at 80%</td><td>Step 2, Knowledge test. The header reads "20 questions · pass at 80%".</td></tr>
+            <tr><td>A 3D walk-around with 16 checkpoints on the counterbalance</td><td>Step 3, Pre-use inspection. The panel reads "0 of 16 items checked".</td></tr>
+            <tr><td>Six skill courses per truck</td><td>Step 5, Skill courses. The path shows "0 of 6 completed on this truck".</td></tr>
+            <tr><td>Evaluation scored 15 for inspection plus 85 for the course, pass at 80, with automatic-fail errors</td><td>Step 6, Final evaluation, and the Simulator final evaluation screen.</td></tr>
+            <tr><td>Four truck types</td><td>Home screen: counterbalance (Class IV/V), reach truck (Class II), order picker (Class II) and pallet truck (Class III).</td></tr>
+            <tr><td>The employer still certifies operators</td><td>Lesson 1, the training record, and License Agreement section 4. <span class="tag">29 CFR 1910.178(l)</span></td></tr>
+            <tr><td>Training records stay on your computer</td><td>License Agreement section 5. LiftSim Pro does not receive them.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="verified"><span class="tag seal">Last checked</span><span>December 25, 2026, against LiftSim Pro v1.1, with an automated browser test of activation, the counts above and record copying.</span></p>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap">
+      <!-- PHOTO SLOT: images/about-brittany.jpg, portrait about 1000 x 1250. A working photo (on the floor, at a truck, in a vest) builds more trust than a studio headshot. -->
+      <figure class="slot">
+        <div class="frame">
+          <img src="images/about-brittany.jpg" alt="Brittany Halfpenny, author of LiftSim Pro" loading="lazy" onerror="this.closest('.slot').classList.add('empty')">
+          <div class="ph"><span>PHOTO · images/about-brittany.jpg<br>portrait, about 1000 × 1250</span></div>
+        </div>
+        <figcaption><b>Brittany Halfpenny</b>Author and owner, LiftSim Pro™</figcaption>
+      </figure>
+      <div>
+        <span class="tag" style="color: var(--orange)">Who made it</span>
+        <h2 style="margin-top:14px">Written by someone who has <em>worked the floor.</em></h2>
+        <p>Brittany Halfpenny worked for the Teamsters and is a certified forklift operator. She wrote LiftSim Pro because trainees should arrive at the real truck already knowing the controls, the inspection and the rules, and because work like convention move-in and tear-out deserves the same care as a warehouse aisle.</p>
+        <!-- Add a line to this list only when it is true and can be shown on request: certificate, card, or letter. -->
+        <ul class="creds">
+          <li>Forklift certified<span>Powered industrial truck operator</span></li>
+          <li>Worked for the Teamsters<span>Warehouse, distribution and show-floor work</span></li>
+          <li>Author and owner of LiftSim Pro™<span>Boulder City, Nevada</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -351,8 +526,7 @@
     <div class="wrap">
       <div class="head">
         <span class="tag">Who it's for</span>
-        <h2>Built by someone who has worked the floor.</h2>
-        <p>LiftSim Pro comes from a forklift-certified former Teamsters worker who wanted trainees to arrive at the real truck already knowing the controls, the inspection and the rules.</p>
+        <h2>Training that fits how you hire and onboard.</h2>
       </div>
       <div class="cards">
         <article class="card"><span class="tag">Staffing &amp; placement</span><h3>Agencies</h3><p>Get candidates through the formal instruction and simulated practice before they report to a client site, and send the site a training record with them.</p></article>
@@ -360,45 +534,79 @@
         <article class="card"><span class="tag">Warehouse &amp; distribution</span><h3>Safety managers</h3><p>Onboard new operators and run refreshers with a consistent course, so your hands-on time goes to the real truck and your real site.</p></article>
         <article class="card"><span class="tag">Public &amp; education</span><h3>Workforce programs</h3><p>Workforce boards, colleges and training programs that need an offline course trainees can repeat as often as they need.</p></article>
       </div>
+      <!-- PHOTO SLOTS: three field photos, about 1200 x 750 each. -->
+      <div class="strip">
+        <figure class="slot"><div class="frame"><img src="images/field-warehouse.jpg" alt="Forklift operating in a warehouse aisle" loading="lazy" onerror="this.closest('.slot').classList.add('empty')"><div class="ph"><span>PHOTO · images/field-warehouse.jpg</span></div></div><figcaption>Warehouse and distribution</figcaption></figure>
+        <figure class="slot"><div class="frame"><img src="images/field-show-floor.jpg" alt="Forklift on a convention show floor during move-in" loading="lazy" onerror="this.closest('.slot').classList.add('empty')"><div class="ph"><span>PHOTO · images/field-show-floor.jpg</span></div></div><figcaption>Convention move-in and tear-out</figcaption></figure>
+        <figure class="slot"><div class="frame"><img src="images/field-training.jpg" alt="A trainer and trainee at a forklift" loading="lazy" onerror="this.closest('.slot').classList.add('empty')"><div class="ph"><span>PHOTO · images/field-training.jpg</span></div></div><figcaption>Hands-on evaluation at the workplace</figcaption></figure>
+      </div>
     </div>
   </section>
 
   <section class="practical">
-    <div class="wrap">
-      <div class="head">
-        <span class="tag">Practical details</span>
-        <h2>Nothing to install. Nothing to host.</h2>
+    <div class="wrap pgrid">
+      <div>
+        <div class="head">
+          <span class="tag">Practical details</span>
+          <h2>Nothing to install. Nothing to host.</h2>
+        </div>
+        <div class="specs">
+          <div class="spec"><h3>Runs offline</h3><p>One file that opens in Chrome, Edge, Safari or Firefox. No internet connection and no servers.</p></div>
+          <div class="spec"><h3>Records you can copy</h3><p>Copy a trainee's record as text for an email or HR file, or copy it for a spreadsheet and paste it straight into Excel or Google Sheets.</p></div>
+          <div class="spec"><h3>Your data stays with you</h3><p>Progress and records are saved in the browser on the trainee's computer. LiftSim Pro does not receive them. Use the same computer and browser for a trainee's whole course and copy the record out when they finish, because clearing browser data erases saved progress.</p></div>
+          <div class="spec"><h3>Works on what you have</h3><p>Windows 10 or later, macOS 12 or later, ChromeOS and recent tablets. Any browser with WebGL.</p></div>
+          <div class="spec"><h3>Licensed to your organization</h3><p>Each license is issued to one company or person, for internal operator training at its own locations, for the number of trainees or devices on your purchase record. The key is cryptographically signed to the license holder's name.</p></div>
+        </div>
       </div>
-      <div class="specs">
-        <div class="spec"><h3>Runs offline</h3><p>One file that opens in Chrome, Edge, Safari or Firefox. It needs no internet connection and no servers.</p></div>
-        <div class="spec"><h3>Your data stays with you</h3><p>Progress and records are saved in the browser on the trainee's computer. LiftSim Pro does not receive them. Copy each record into your HR file when training ends.</p></div>
-        <div class="spec"><h3>Works on what you have</h3><p>Windows 10 or later, macOS 12 or later, ChromeOS, and recent tablets. Any browser with WebGL.</p></div>
-        <div class="spec"><h3>Licensed to your organization</h3><p>Each license is issued to one company or person, for internal operator training at its own locations, for the number of trainees or devices on your purchase record.</p></div>
-        <div class="spec"><h3>Trainer controls</h3><p>Trainers can allow the final evaluation before the prerequisites are met. Trainers stay in control of the order.</p></div>
-        <div class="spec"><h3>Activation</h3><p>Enter the license holder name and the key from your license card, accept the agreement, and start training.</p></div>
-      </div>
-      <div class="trucks" aria-label="Truck types included">
-        <span>Sit-down counterbalance</span><span>Stand-up reach</span><span>Order picker</span><span>Pallet trucks</span>
+      <div>
+        <figure class="slot">
+          <div class="frame"><img src="images/product-record.jpg" alt="LiftSim Pro training record" loading="lazy" onerror="this.closest('.slot').classList.add('empty')"><div class="ph"><span>SCREENSHOT · images/product-record.jpg</span></div></div>
+          <figcaption><b>The training record</b>Formal instruction, simulated exercises and final evaluation in one document, with a section for the employer's workplace evaluation.</figcaption>
+        </figure>
+        <div class="trucks" aria-label="Truck types included">
+          <span>Counterbalance<small>Class IV/V · LP-gas, cushion tire</small></span>
+          <span>Reach truck<small>Class II · electric narrow aisle</small></span>
+          <span>Order picker<small>Class II · electric, operator-up</small></span>
+          <span>Pallet truck<small>Class III · electric rider/walkie</small></span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="demo" id="demo">
+  <section class="pricing" id="pricing">
     <div class="wrap">
+      <div class="head">
+        <span class="tag">Pricing</span>
+        <h2>One license per organization.</h2>
+        <p>Pick the number of trainees or devices you need. After payment you get a license key to activate LiftSim Pro, and the License Agreement is shown when you activate.</p>
+      </div>
+      <div class="plans" id="plans" aria-live="polite">
+        <div class="plan soon">
+          <span class="seats">Pricing</span>
+          <h3>Talk to us first</h3>
+          <p>Online checkout appears here as soon as it is connected. Until then, request a demo and we will quote your site, your seat count and any pilot.</p>
+          <a class="btn" href="#demo">Request a quote</a>
+        </div>
+      </div>
+      <p class="tag" id="planMsg" style="margin-top:18px" role="status"></p>
+    </div>
+  </section>
+
+  <section class="demo" id="demo">
+    <div class="wrap two">
       <div class="head">
         <span class="tag">Request a demo</span>
         <h2>See it on your computer.</h2>
         <p>Tell us about your site and how many operators you train. We will set up a walk-through and talk about licensing by site and seat count. Ask about a pilot if you want to try it with a few trainees first.</p>
         <p class="tag" id="contactLine">LiftSim Pro · Boulder City, Nevada</p>
       </div>
-
       <form id="demoForm" novalidate>
         <div class="grid2">
-          <label for="f-name">Your name <span class="req">*</span><input id="f-name" name="name" autocomplete="name" required></label>
-          <label for="f-org">Company or program <span class="req">*</span><input id="f-org" name="org" autocomplete="organization" required></label>
+          <label for="f-name"><span>Your name <span class="req">*</span></span><input id="f-name" name="name" autocomplete="name" required></label>
+          <label for="f-org"><span>Company or program <span class="req">*</span></span><input id="f-org" name="org" autocomplete="organization" required></label>
         </div>
         <div class="grid2">
-          <label for="f-email">Email <span class="req">*</span><input id="f-email" name="email" type="email" autocomplete="email" required></label>
+          <label for="f-email"><span>Email <span class="req">*</span></span><input id="f-email" name="email" type="email" autocomplete="email" required></label>
           <label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
         </div>
         <div class="grid2">
@@ -442,10 +650,10 @@
       </div>
       <details open><summary>Does LiftSim Pro certify operators?</summary><p>No. It delivers formal instruction and simulated practice. Under 29 CFR 1910.178(l), the employer provides hands-on training on the actual truck, evaluates each operator at the workplace, and certifies the operator. The training record is there to support that process.</p></details>
       <details><summary>Is it OSHA approved?</summary><p>OSHA does not approve or endorse training software, and we do not claim it does. LiftSim Pro is built around the topics and duties in the 1910.178 standard and is not affiliated with OSHA or any truck manufacturer.</p></details>
-      <details><summary>Which trucks are included?</summary><p>Sit-down counterbalance, stand-up reach, order picker and pallet trucks. The default is a sit-down counterbalance rated at 5,000 lb at 24 in with a maximum lift of 15′ 7″.</p></details>
+      <details><summary>Which trucks are included?</summary><p>Counterbalance, reach truck, order picker and pallet truck. The default is a sit-down counterbalance rated at 5,000 lb at 24 in with a maximum lift of 15′ 7″.</p></details>
       <details><summary>Do trainees need internet access?</summary><p>No. The program works offline. With a connection it loads nicer fonts, and that is the only difference.</p></details>
-      <details><summary>Where are training records kept?</summary><p>In the browser on the computer the trainee used, and nowhere else. We never receive them. Use the same computer and browser for a trainee's whole course, and copy the record into your own file when they finish, because clearing browser data erases saved progress.</p></details>
-      <details><summary>How is it licensed?</summary><p>Each license is non-transferable and is issued to one organization or person, for internal operator training at its own locations, for the number of trainees or devices on the purchase record. Sharing the software or the key is not allowed. Ask us about the terms before you buy.</p></details>
+      <details><summary>Where are training records kept, and can I copy them?</summary><p>In the browser on the computer the trainee used, and nowhere else. We never receive them. On the training record screen, choose Copy record as text for an email or HR file, or Copy for spreadsheet to paste into Excel or Google Sheets. Copy the record out when the trainee finishes, because clearing browser data erases saved progress.</p></details>
+      <details><summary>How is it licensed, and can someone copy the key?</summary><p>Each license is non-transferable and is issued to one organization or person, for internal operator training at its own locations, for the number of trainees or devices on the purchase record. The key is signed to the license holder's name, so a key made for one company does not activate under another name. Sharing the software or the key is not allowed under the License Agreement.</p></details>
     </div>
   </section>
 </main>
@@ -458,8 +666,8 @@
 </footer>
 
 <script>
-  // Set this to the address that should receive demo requests. While it is empty, the form still
-  // prepares the request text for the visitor to copy, and shows no "Open in email" button.
+  // Set these to the contact details that should receive demo requests. While CONTACT_EMAIL is empty,
+  // the form prepares the request text for the visitor to copy and shows no "Open in email" button.
   const CONTACT_EMAIL = "";
   const CONTACT_PHONE = "";
 
@@ -476,7 +684,6 @@
     if (!v("name") || !v("org") || !v("email")) { err.textContent = "Enter your name, company and email so we can reply."; return; }
     if (!form.elements.email.checkValidity()) { err.textContent = "That email address looks incomplete. Check it and try again."; return; }
     err.textContent = "";
-
     const text = [
       "LiftSim Pro demo request",
       "Name: " + v("name"),
@@ -487,7 +694,6 @@
       v("count") ? "Operators per year: " + v("count") : null,
       v("msg") ? "Notes: " + v("msg") : null
     ].filter(Boolean).join("\n");
-
     $("outText").textContent = text;
     $("copyMsg").textContent = "";
     const mail = $("mailBtn");
@@ -505,15 +711,46 @@
 
   $("copyBtn").addEventListener("click", async () => {
     const msg = $("copyMsg");
-    try {
-      await navigator.clipboard.writeText($("outText").textContent);
-      msg.textContent = "Copied";
-    } catch (_) {
+    try { await navigator.clipboard.writeText($("outText").textContent); msg.textContent = "Copied"; }
+    catch (_) {
       const r = document.createRange(); r.selectNodeContents($("outText"));
       const s = getSelection(); s.removeAllRanges(); s.addRange(r);
       msg.textContent = "Select and copy the text above";
     }
   });
+
+  // Pricing: plans and prices come from Stripe through /api/plans. If the API is not there
+  // (for example when previewing this page as a file), the "Talk to us first" card stays.
+  (async () => {
+    try {
+      const r = await fetch("/api/plans");
+      if (!r.ok) return;
+      const data = await r.json();
+      if (!data.plans || !data.plans.length) return;
+      const money = (amt, cur) => new Intl.NumberFormat(undefined, { style: "currency", currency: cur.toUpperCase(), maximumFractionDigits: 0 }).format(amt / 100);
+      const box = $("plans"); box.textContent = "";
+      data.plans.forEach(p => {
+        const d = document.createElement("div"); d.className = "plan";
+        const seats = document.createElement("span"); seats.className = "seats"; seats.textContent = "Up to " + p.seats + " trainees or devices";
+        const h = document.createElement("h3"); h.textContent = p.name;
+        const price = document.createElement("div"); price.className = "price"; price.textContent = money(p.amount, p.currency);
+        const small = document.createElement("small"); small.textContent = p.termYears ? " / " + p.termYears + " yr" : " one-time"; price.appendChild(small);
+        const blurb = document.createElement("p"); blurb.textContent = p.blurb || "";
+        const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "Buy " + p.name;
+        b.addEventListener("click", async () => {
+          b.disabled = true; $("planMsg").textContent = "Opening secure checkout…";
+          try {
+            const c = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: p.id }) });
+            const j = await c.json();
+            if (j.url) { location.href = j.url; return; }
+            $("planMsg").textContent = j.error || "Checkout could not start. Please request a demo instead.";
+          } catch (_) { $("planMsg").textContent = "Checkout could not start. Please request a demo instead."; }
+          b.disabled = false;
+        });
+        d.append(seats, h, price, blurb, b); box.appendChild(d);
+      });
+    } catch (_) { /* keep the fallback card */ }
+  })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
